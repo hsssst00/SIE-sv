@@ -12,7 +12,7 @@ modelos y las proyecciones quedaron en `hsssst00/SIE-el-salvador`, del que este 
 
 ## Estado del proyecto
 
-Fase 0 de SIE-sv cerrada el 2026-11-22 (separación; tag `v0.1.0-fase0` propuesto). La Fase 1 (núcleo `siesv`) todavía no se abre.
+Fase 0 de SIE-sv cerrada el 2026-11-22 (separación; tag `v0.1.0-fase0`). La Fase 1 (núcleo `siesv`) todavía no se abre.
 Senda en `doc/senda_sie_sv.md`, decisiones en `doc/metodologia/decisiones_sv_fase0.md` y tablero en
 `doc/checklist_sv_fase0.md`. Las Fases 0 a 7 de `SIE-el-salvador` son historia heredada (`doc/historico/`, con sus
 cierres en `doc/historico/cierres_SIE-el-salvador.md`). Ver `doc/adr/README.md` para el estado de cada ADR y ADR-011
