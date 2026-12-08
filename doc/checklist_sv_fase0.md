@@ -23,15 +23,22 @@ B1 (código de modelos, PR #2) y B2 (escenarios y fuentes externas, PR #3).
 - [ ] Limpiar en `conjunto_lib.R` la lógica de la etapa de escenario (`publicaciones_de_escenario()` y
   `etapa_escenario_activa()`). Sin series de rol `escenario` ya no se activa nunca; se hace en la Fase 1, al mover el
   código a `siesv`.
+- [ ] Fase 1: `Package:` de `DESCRIPTION` (`SIEElSalvador`), `SIE-el-salvador.Rproj` y la cabecera de `make audit`
+  («FACTSHEET SIE El Salvador») conservan el nombre de `SIE-el-salvador` hasta que exista `siesv` (SV0-01). Nota de la
+  revisión independiente de la Fase 0 de SIE-sv del 2026-12-08, M5.
 - [x] B1. Salen de `Makefile` los objetivos de exploración, evaluación, proyección y fases 5 y 6. El mecanismo
   `CONJUNTO=`/`SALIDA=` de `make master` **se queda**: construye L1–L3 desde un conjunto de *vintages* declarado y sirve
   al servicio de datos (SV0-03). Detalle delegado al agente; se puede reabrir.
+  **Nota (2026-12-08, revisión independiente de la Fase 0 de SIE-sv del 2026-12-08, hallazgo M4):** Harold adoptó este detalle el 2026-12-08; deja de ser delegado (ver
+  `doc/metodologia/decisiones_sv_fase0.md`).
 - [x] B1. CI: sale el paso `verificar_motor_sintetico.R`.
 - [x] B1. `DESCRIPTION`, `bootstrap_renv.R` y `renv.lock`: salen los 13 paquetes de modelos (nota en ADR-009).
 - [x] `renv::snapshot()` (Harold, en su PC, sobre `a08ebf1`): salen 50 dependencias transitivas huérfanas y quedan 125
   paquetes, sin altas ni cambios de versión. Además completa los campos de 26 registros que estaban incompletos.
 - [x] B1. Salen los catálogos `06_modelos` (58 YAML) y `07_experimentos.csv`, de `datapackage.json`, de
   `catalogos/README.md` y del conteo de `auditoria_mecanica.R`.
+  **Nota (2026-12-08, revisión independiente de la Fase 0 de SIE-sv del 2026-12-08, hallazgo M2):** son 57 YAML (56 modelos y `_plantilla.yaml`) y un `.gitkeep`, 58
+  entradas en `fccea38`; B1 (`d2add61`) borró los 57 YAML.
 
 ## C. Historia heredada
 - [x] Pasan a `doc/historico/` 90 documentos de `SIE-el-salvador`, como renombres al 100 % y sin editar: senda,

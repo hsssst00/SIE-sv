@@ -23,6 +23,10 @@ Cada decisión fundacional (D1–D8, senda metodológica §2) se registra como u
 > `**Estado:**` del ADR correspondiente. Si divergen, el ADR manda y el índice está
 > desactualizado. Se verifica con un `grep`; en Fase 3 corresponde un `test_that()` que
 > lo compruebe automáticamente.
+>
+> **Nota (2026-12-08, revisión independiente de la Fase 0 de SIE-sv del 2026-12-08, hallazgo M1).** La comprobación automática existe: `tests/test-adr-indice.R`, que corre
+> en CI. Las descripciones de la tabla son las heredadas de `SIE-el-salvador`. Qué ADR son históricos en SIE-sv
+> (ADR-001, ADR-002 y la parte de modelos de ADR-004) y cuáles siguen vigentes lo dice la tabla «Herencia» de ADR-011.
 
 **Estado general (SIE-sv, 2026-11-25):** doce de doce ADR cerrados; ADR-008 se cerró para SIE-sv el 2026-11-25 (enmienda en el propio ADR). **Historia heredada de `SIE-el-salvador`:** nueve de diez ADR cerrados. Solo ADR-008 quedaba parcial. Su alcance pendiente se redujo en tres tandas. El 2026-08-12: los tramos FMI y FRED quedaron resueltos con el default conservador, y el tramo Banco Mundial quedó relevado con decisión aplazada. El 2026-08-17: el tramo ISSS quedó resuelto por decisión de no perseguir esclarecimiento —no por relevamiento pendiente—, se abrió el tramo CEPAL con consulta enviada y fecha de corte 2026-10-16, y se registró el tramo BID, enganchado al mismo disparador que el del Banco Mundial. El 2026-08-18: los tramos MH, ONEC/DIGESTYC y SECMCA quedaron resueltos por decisión de no perseguir esclarecimiento, mismo patrón que ISSS. La decisión entre una política única de L0 y una por fuente, aplazada hasta el corte del BCR (2026-10-12), se tomó el 2026-10-14: política por fuente. El 2026-10-17 se registró el tramo CBO (Fase 6), resuelto por dominio público; el estado vigente por fuente es la línea **Estado:** de ADR-008. El corte de CEPAL (2026-10-16) venció sin pronunciamiento, y se registró el 2026-10-19 (default conservador; queda abierta la condición sobre obras derivadas).
 

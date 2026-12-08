@@ -35,6 +35,8 @@ jobs:
       # BLAS/LAPACK de referencia (remediación I4 de la auditoría independiente de Fase 5): la reproducción bit a bit
       # depende de la librería de álgebra lineal, y la máquina de la corrida única usa la de referencia. Con OpenBLAS,
       # V10 y el random forest de V20 dan otros valores que en Windows.
+      # Nota (2026-12-08, revisión independiente de la Fase 0 de SIE-sv del 2026-12-08, M5): V10 y V20 eran de la verificación sintética de modelos, que salió en B1
+      # (ADR-011). El paso se conserva sin cambios.
       - name: Fijar BLAS/LAPACK de referencia
         run: |
           sudo apt-get install -y libblas3 liblapack3

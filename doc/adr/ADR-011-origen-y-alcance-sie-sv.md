@@ -77,3 +77,9 @@ del commit.
 La tabla «Herencia» dice que los ADR históricos no se editan. El PR #5 (`723a443`) cambió en ADR-002, que esa tabla
 declara histórico, tres rutas a documentos movidos a `doc/historico/`, y una en ADR-004. Fueron solo rutas; el
 contenido no cambió. Desde esta nota, una ruta que cambie en un ADR histórico se registra aquí.
+
+## Nota (2026-12-08, revisión independiente de la Fase 0 de SIE-sv del 2026-12-08, hallazgo M1)
+
+La tabla «Herencia» dice de ADR-008: «**Vigente**, sin cambios». Desde el 2026-11-25, ADR-008 está cerrado para SIE-sv
+por decisión de Harold (nota de SIE-sv en el propio ADR) y su línea **Estado:** cambió. Sigue vigente; lo que cambió es
+su estado. La tabla se conserva sin editar.

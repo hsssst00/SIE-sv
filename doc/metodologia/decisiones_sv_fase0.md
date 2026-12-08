@@ -55,3 +55,9 @@ constan.
 **Nota de fechas (2026-11-23, auditoría independiente de la Fase 0 de SIE-sv, hallazgo M1).** «Decisiones de Harold
 del 2026-11-22»: el commit que las registra, `aa8089f`, es del 2026-11-21 22:53 -0600 (2026-11-22 04:53 UTC). La fecha
 del texto es la UTC. La fecha verificable es la del commit.
+
+## Adopción del detalle de B1 (2026-12-08, Harold; revisión independiente de la Fase 0 de SIE-sv del 2026-12-08, hallazgo M4)
+
+El checklist, B1, rotula como «detalle delegado al agente; se puede reabrir» que el mecanismo `CONJUNTO=`/`SALIDA=` de
+`make master` se queda. El rótulo entró en `d2add61` (PR #2), antes de que la delegación se registrara en `CLAUDE.md`
+(`723a443`, PR #5), y la adopción del 2026-11-23 no lo nombraba. Harold lo adopta: deja de ser una decisión delegada.

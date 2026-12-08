@@ -1,7 +1,8 @@
 # Bootstrap del entorno reproducible del proyecto.
 # Correr una sola vez, en una máquina con R y acceso a CRAN.
-# Genera el renv.lock real — este repositorio se creó sin acceso a CRAN,
-# así que este paso no se ha ejecutado todavía.
+# Genera el renv.lock real. Ya se ejecutó: el renv.lock vigente salió de renv::snapshot() (checklist B de la Fase 0
+# de SIE-sv). Antes decía que el repositorio se creó sin acceso a CRAN y que este paso no se había ejecutado
+# (revisión independiente del 2026-12-08, M5).
 #
 # Uso:
 #   source("scripts/bootstrap_renv.R")

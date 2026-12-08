@@ -5,7 +5,8 @@
 # las publicaciones que tiene en su catálogo (decisión de Harold, 2026-11-22; manual de actualización, sección 7.3).
 #
 # Regla: una fila pasa si su publicacion_id tiene ficha en catalogos/01_publicaciones/ de SIE-sv y su vintage_id no
-# está todavía en SIE-sv. Las filas de otras publicaciones (FRED, FMI, BM, CBO) se informan y se ignoran.
+# está todavía en SIE-sv. Las filas de otras publicaciones se informan y se ignoran: las de FRED, FMI, BM y CBO, que
+# salieron en B2, y las 45 de doc/pendientes_fuentes.md, que salieron con ADR-012.
 # Falla visible (regla 6) si:
 #   - un vintage_id ya existe en SIE-sv con otro sha256 (el registro divergió);
 #   - una fila del manifiesto de origen no tiene su par en 08_vintages de origen, o al revés;
