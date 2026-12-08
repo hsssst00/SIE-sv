@@ -321,3 +321,8 @@ se queda en `renv.lock`, porque `gh` (que llega por `polite` y `usethis`) lo imp
 **Código que salió (2026-11-25, auditoría independiente de la Fase 0 de SIE-sv, hallazgo M4).** Las menciones de
 `src/analisis/`, `src/evaluacion/`, `eval_lib.R` y `catalogos/06_modelos` en las notas de arriba son historia: ese
 código y ese catálogo salieron en el bloque B1 y siguen en `SIE-el-salvador`.
+
+**Nota (2026-12-08, revisión independiente de la Fase 0 de SIE-sv del 2026-12-08, hallazgo M2).** La nota de SIE-sv del 2026-11-22 dice que el lockfile «no registra las
+dependencias de 66 de sus 189 paquetes». 66 es el número de registros de `renv.lock` sin campo `Imports` en `7cbca83`,
+y no mide eso: un paquete que no importa nada tampoco lo tiene (hoy, 35 de 125). Los registros incompletos, sin los
+campos descriptivos, eran 27 en `7cbca83` y 26 en `69912f9`: los 26 que completó el `renv::snapshot()` del checklist B.

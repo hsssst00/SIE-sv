@@ -222,8 +222,8 @@ Después de cada PR de captura fusionado en `SIE-el-salvador`:
    source("src/adquisicion/importar_registro_lib.R")
    importar_registro_l0("D:/harold/Documents/SIE-el-salvador", ".", escribir = FALSE)
    ```
-   Lista las filas nuevas que sirven a SIE-sv (`+`) y las ignoradas (`-`, publicaciones sin ficha en SIE-sv: FRED,
-   FMI, BM y CBO). Se detiene si un `vintage_id` ya existe en SIE-sv con otro sha256, o si en el origen el manifiesto y
+   Lista las filas nuevas que sirven a SIE-sv (`+`) y las ignoradas (`-`, publicaciones sin ficha en SIE-sv: las de FRED,
+   FMI, BM y CBO, que salieron en B2, y las 45 de `doc/pendientes_fuentes.md`, que salieron con ADR-012). Se detiene si un `vintage_id` ya existe en SIE-sv con otro sha256, o si en el origen el manifiesto y
    `08_vintages` no coinciden.
 3. Si el plan está bien:
    ```r

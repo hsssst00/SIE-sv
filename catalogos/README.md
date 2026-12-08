@@ -31,6 +31,11 @@ en `SIE-el-salvador`. El campo `condiciones_uso` conserva el texto de agosto de 
 gestión» con corte el 2026-10-12, y la de UT, «No verificado». El estado vigente por fuente es la línea **Estado:** de
 ADR-008: el corte del BCR venció sin pronunciamiento (default conservador) y UT quedó resuelta el 2026-09-16.
 
+**Nota de SIE-sv (2026-12-08, revisión independiente de la Fase 0 de SIE-sv del 2026-12-08, hallazgo M3).** Desde esta fecha, `condiciones_uso` de las 18 fichas del BCR
+dice «Resuelto por vencimiento del corte» (ADR-008, enmienda 2026-10-14), y `make audit` las cuenta como resueltas. La
+ficha de UT no cambia: su estado vigente es el de ADR-008 (tramo cerrado el 2026-09-16). La nota anterior queda como
+historia.
+
 ## `02_metodologias/` (directorio de YAML, uno por marco metodológico)
 
 Un marco metodológico con vigencia temporal (ej. `SCN2008`). Campos (ver `_plantilla.yaml`):
