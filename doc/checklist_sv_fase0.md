@@ -80,4 +80,5 @@ B1 (código de modelos, PR #2) y B2 (escenarios y fuentes externas, PR #3).
 
 ## E. Cierre
 - [x] «Cierre de Fase 0 de SIE-sv» en el índice de ADR, propagado a README, CLAUDE.md y CITATION.cff (0.1.0).
-- [ ] Revisión independiente en `doc/auditorias/` y tag `v0.1.0-fase0` (Harold).
+- [x] Revisión independiente en `doc/auditorias/` y tag `v0.1.0-fase0` (Harold).
+  — 2026-11-25: revisión independiente depositada (`80b0c00`) e indexada; tag `v0.1.0-fase0` → `2aa3327` (run 45189776662).

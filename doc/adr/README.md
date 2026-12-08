@@ -125,3 +125,12 @@ del commit. El texto de arriba se conserva sin editar.
 ### ADR-008 (2026-11-25) — auditoría independiente de la Fase 0 de SIE-sv, hallazgo M2
 
 «Lo que queda abierto» dice que ADR-008 sigue «Parcial». Desde el 2026-11-25 está cerrado para SIE-sv (nota en el propio ADR). El texto de arriba se conserva sin editar.
+
+## Remediación de la auditoría independiente de la Fase 0 de SIE-sv (2026-11-25)
+
+La auditoría independiente del cierre de la Fase 0 de SIE-sv (`doc/auditorias/auditoria_independiente_fase0_SIE-sv.md`,
+commit auditado `f7bd698`) encontró I1 y M1–M9, sin críticos. Resolución por hallazgo y commits: ver la nota de
+remediación al final del propio informe. Decisiones de Harold registradas en esta remediación: adopción del criterio
+(A1 = a) y de los detalles de los bloques A y C2 (A2); fichas F8 (A3 = a); bloques nuevos en la regla 4
+(A4 = a); ADR-008 (A5 = b); `yaml` (A6 = a); locale (A7 = a); ruta del tag (A8 = a). La L3 no
+se verificó con L0 en esta remediación (el 3.5 no se completó; ver la nota de remediación); ningún PR tocó `data/`.
