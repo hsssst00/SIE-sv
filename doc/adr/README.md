@@ -138,3 +138,12 @@ remediación al final del propio informe. Decisiones de Harold registradas en es
 (A1 = a) y de los detalles de los bloques A y C2 (A2); fichas F8 (A3 = a); bloques nuevos en la regla 4
 (A4 = a); ADR-008 (A5 = b); `yaml` (A6 = a); locale (A7 = a); ruta del tag (A8 = a). La L3 no
 se verificó con L0 en esta remediación (el 3.5 no se completó; ver la nota de remediación); ningún PR tocó `data/`.
+
+## Revisión independiente de la Fase 0 de SIE-sv (2026-12-08)
+
+Una segunda revisión independiente del cierre (`doc/auditorias/revision_independiente_fase0_SIE-sv.md`, commit auditado
+`26f7c25`, que ya incluía la remediación de la anterior) encontró I1 y M1–M5, sin críticos. Reprodujo en Linux la L3
+del bloque D desde la L0 privada (19/19 «sha256 sin CR»). I1 se resolvió con el depósito de la revisión anterior
+(PR #13, `0f7e530`); M1–M5, en `b6585cb`. Decisiones de Harold (2026-12-08): el nombre del archivo; un solo tag `v0.1.1-fase0`
+al final de la remediación de las dos revisiones; `condiciones_uso` del BCR según ADR-008 (M3); adopción del detalle de
+B1 (M4). Resolución por hallazgo: ver la nota de remediación al final del propio informe.
