@@ -326,3 +326,11 @@ código y ese catálogo salieron en el bloque B1 y siguen en `SIE-el-salvador`.
 dependencias de 66 de sus 189 paquetes». 66 es el número de registros de `renv.lock` sin campo `Imports` en `7cbca83`,
 y no mide eso: un paquete que no importa nada tampoco lo tiene (hoy, 35 de 125). Los registros incompletos, sin los
 campos descriptivos, eran 27 en `7cbca83` y 26 en `69912f9`: los 26 que completó el `renv::snapshot()` del checklist B.
+
+**Salida de UT (2026-12-11, Fase 1 de SIE-sv).** `polite` sale de `DESCRIPTION`, de `bootstrap_renv.R` y de `renv.lock`
+(decisión de Harold del 2026-12-11): su único usuario era `verificar_robots_ut.R`, que salió con UT (enmienda del
+2026-12-11 en ADR-012). El `renv::snapshot()` de `bootstrap_renv.R`, corrido en la PC de Harold (R 4.6.1), quita
+`polite` y 21 dependencias que solo llegaban por él, entre ellas `usethis`, `gh`, `gert` y `httr2`. `renv.lock` pasa de
+125 a 103 paquetes, sin altas ni cambios de versión. Lo que dice la nota del bloque B2 sobre `httr2` deja de valer.
+Quedan dos restos que este cambio no toca: `dplyr` sigue declarado aunque ningún script lo usa (su último usuario,
+`ut_demanda_serie.R`, salió con UT), y `ci.yml` sigue instalando `libgit2-dev`, que se agregó por `gert`.

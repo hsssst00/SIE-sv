@@ -226,8 +226,8 @@ test_that("dos vintages de la misma publicacion el MISMO dia chocan por nombre d
   # el paso 4 aunque el contenido difiera y el vintage_id sea distinto. Se documenta como
   # comportamiento esperado, no como fallo: es el guardarrail de "nunca sobrescribe"
   # actuando. Quien necesite registrar varios artefactos el mismo dia bajo un mismo
-  # publicacion_id pasa una descripcion_archivo distinta - que es lo que hace ut.R con sus
-  # 25 cortes anuales.
+  # publicacion_id pasa una descripcion_archivo distinta (asi lo hacia ut.R con sus 25 cortes
+  # anuales, hasta que UT salio de SIE-sv el 2026-12-11).
   con_repo_temporal({
     descarga(contenido_crudo = bytes_de('{"v":1}'), fecha_publicacion = "2026-06-01")
     expect_error(

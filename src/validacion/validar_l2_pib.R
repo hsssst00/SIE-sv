@@ -1,9 +1,7 @@
 # L2 — batería de validaciones sobre data/L1_staging/BCR_PIB_series_largo.csv
 # (senda metodológica §3.5, arquitectura L2 en §3.1). Debe FALLAR, no advertir,
-# ante cualquier incumplimiento. No cubre UT.DEMANDA_TOTAL_MENSUAL: esa serie
-# todavía no pasa por 03_series.csv (ver nota en src/transformacion/
-# ut_demanda_serie.R) y ya trae sus propias validaciones de conteo/duplicados
-# en ese script — no hay catálogo contra el cual validar su esquema aquí.
+# ante cualquier incumplimiento. Las series predictoras tienen su propia batería
+# (src/validacion/validar_l2_predictores.R).
 #
 # Reglas en src/validacion/l2_pib_reglas.R (validar_l2()), para que
 # tests/test-validar-l2-pib.R las ejerza con datos sintéticos sin tocar disco.

@@ -579,3 +579,18 @@ Está registrada en ADR-011 (nota del 2026-11-22) y en la regla 1 de `CLAUDE.md`
 **Código que salió.** Este ADR cita `catalogos/01_publicaciones/FMI.QNEA.yaml`, `FRED.INDICADORES_MENSUALES_EEUU.yaml`,
 `eval_lib.R` y `tests/test-evaluacion.R`. En SIE-sv no existen: salieron en los bloques B1 y B2 de la Fase 0 y siguen
 en `SIE-el-salvador`. Las notas que los citan se conservan sin editar.
+
+## Nota de SIE-sv (2026-12-11, Fase 1) — salida de UT
+
+**Excepción.** Por decisión de Harold del 2026-11-25 (enmienda del 2026-12-11 en ADR-012), salen del registro de SIE-sv
+las 26 filas de `UT.DEMANDA_TOTAL_MENSUAL` del manifiesto y de `08_vintages.csv`, que pasan de 79 a 53 filas. Es una
+excepción explícita a la inmutabilidad del registro de L0 que fija este ADR, como la de B2, y está también en la regla 1
+de `CLAUDE.md`. Los archivos siguen en el almacén privado `hsssst00/SIE-sv-L0` y en el historial de git.
+
+**Mecanismos que salen.** Las notas del 2026-09-30 y del 2026-10-02 fijaron para UT la captura trimestral a mano, el
+estado `MANUAL_PENDIENTE` de `make raw`, la resolución del vintage por año y la guarda de años completos. Solo UT los
+usaba. Por decisión de Harold del 2026-12-11 salen con ella: `agregar_vintage_por_anio()` y `mapa_vintage_por_anio()`
+(`vintage_lib.R`), `PUBLICACIONES_POR_ANIO` (`conjunto_lib.R`), `VINTAGE_POR_ANIO` (`l3_predictores.R`),
+`src/adquisicion/manual_pendiente.R` y su parte de `scripts/verificar_l0.R`, y la rama «CSV por año» de
+`src/validacion/verificar_fuente_celda.R`. Desde ahora cada publicación de SIE-sv tiene un solo vintage vigente, y un
+conjunto declarado lleva uno por publicación. Esas notas se conservan sin editar y siguen rigiendo en `SIE-el-salvador`.

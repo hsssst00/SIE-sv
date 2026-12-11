@@ -36,6 +36,10 @@ dice «Resuelto por vencimiento del corte» (ADR-008, enmienda 2026-10-14), y `m
 ficha de UT no cambia: su estado vigente es el de ADR-008 (tramo cerrado el 2026-09-16). La nota anterior queda como
 historia.
 
+**Nota de SIE-sv (2026-12-11, Fase 1, salida de UT).** La ficha `UT.DEMANDA_TOTAL_MENSUAL` salió con UT (decisión de
+Harold del 2026-11-25, enmienda de ADR-012). Quedan 19 fichas, las 18 del BCR y la de la ONEC, y `00_instituciones.csv`
+queda con BCR y ONEC. Las menciones de UT en las notas anteriores son historia.
+
 ## `02_metodologias/` (directorio de YAML, uno por marco metodológico)
 
 Un marco metodológico con vigencia temporal (ej. `SCN2008`). Campos (ver `_plantilla.yaml`):

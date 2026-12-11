@@ -31,14 +31,15 @@ paquetes <- c(
   # anticipaba). polite y readxl no estaban NI EN renv.lock: en una maquina limpia tras
   # renv::restore(), verificar_robots_ut.R y calendario_bcr_extraer.R no arrancaban.
   "digest",       # sha256 en lib_adquisicion.R, verificar_fuente_celda.R, verificar_l0_fisico.R
-  "polite",       # verificacion de robots.txt en verificar_robots_ut.R (regla 9)
   "readxl",       # lectura del calendario de divulgacion en calendario_bcr_extraer.R
   # Agregados el 2026-09-17 (hallazgo I3 de la revision independiente de Fase 3): mismo patron
   # que M1/el bloque anterior -- se usaban en codigo commiteado (validate_catalogs.R,
   # ut_demanda_serie.R, calendario_bcr_extraer.R) sin estar declarados aqui ni en DESCRIPTION,
   # aunque ya estaban en renv.lock como dependencia transitiva.
-  "dplyr",        # validate_catalogs.R, ut_demanda_serie.R
+  "dplyr",        # hoy ningun script lo usa: su ultimo usuario, ut_demanda_serie.R, salio con UT (2026-12-11)
   "stringr"       # calendario_bcr_extraer.R
+  # SIE-sv, Fase 1 (2026-12-11): polite salio con UT (su unico usuario era verificar_robots_ut.R; nota
+  # en ADR-009).
   # SIE-sv: fabletools y MCS salieron con el codigo de pronosticos (2026-11-22, ADR-011), y yaml el 2026-11-25
   # (auditoria independiente de la Fase 0 de SIE-sv, M5): sus unicos usuarios eran motor_backtesting.R,
   # correr_fase6.R, tablas_informe_fase6.R y test-catalogo-modelos.R. Sigue en renv.lock como dependencia de

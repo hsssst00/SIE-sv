@@ -30,12 +30,12 @@ abierta el 2026-12-11.** Senda en [`doc/senda_sie_sv.md`](doc/senda_sie_sv.md). 
 Los catálogos (`catalogos/`, esquema Frictionless en `datapackage.json`) describen instituciones, publicaciones,
 series, transformaciones, series maestras, *vintages* y rupturas.
 
-**Fuentes.** Portal de estadísticas del BCR (incluido el IPC de la ONEC, que se sirve desde ahí) y demanda eléctrica de
-la Unidad de Transacciones (UT, captura manual).
+**Fuentes.** Portal de estadísticas del BCR (incluido el IPC de la ONEC, que se sirve desde ahí). La demanda eléctrica
+de la Unidad de Transacciones (UT) salió el 2026-12-11: no se puede capturar de forma automática (enmienda de ADR-012).
 
 **Series maestras de la v1 (SV0-02).** PIB trimestral (oficial SA y SA propio), IVAE, remesas nominales y reales,
 exportaciones FOB, índice de precios de importación (IPM), índice de precios al productor (IPP), tipo de cambio real
-(ITCER) y demanda eléctrica de la UT, en versión mensual y trimestral.
+(ITCER), en versión mensual y trimestral. (La demanda eléctrica de la UT salió el 2026-12-11; nota en SV0-02.)
 
 ## Uso (hasta que exista `siesv`)
 

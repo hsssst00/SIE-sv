@@ -13,35 +13,17 @@
 # "Vigente" = ULTIMA fila del manifiesto para esa publicacion_id (append-only), misma
 # convencion que registrar_descarga() paso 3, scripts/verificar_l0.R y
 # src/validacion/verificar_fuente_celda.R. La columna es CONSTANTE dentro de cada archivo para
-# toda publicacion con un solo vintage en el catalogo (las 7 familias del BCR), y VARIA por
-# periodo en dos casos:
+# toda publicacion con un solo vintage en el catalogo, y VARIA por periodo en un caso:
 #
 # - PIB.SA.PROPIO.Q: el empalme RETRO+nativo (T001) hace que el vintage dependa de cual de las
 #   dos publicaciones aporto la observacion cruda de cada trimestre -- agregar_vintage_por_fila().
-# - UT.DEMANDA_ELEC.GWH.NSA.M/.Q desde 2026-09-23 (enmienda del alcance E1/D3, decision de
-#   Harold: UT entra a la matriz). Es la primera publicacion de la matriz capturada UN ARCHIVO
-#   POR AÑO -- 25 vintages, uno por año de cobertura --, asi que cada observacion hereda el
-#   vintage del archivo del año que la aporto: agregar_vintage_por_anio(). Tomar aca el vintage
-#   "vigente" (la ultima fila) etiquetaria con el archivo de 2026 las 288 observaciones de
-#   2002-2025, que no las produjo -- solo las 7 de 2026 (M01-M07) le corresponden.
 #
-# ADVERTENCIA sobre UT: la `fecha_publicacion` de sus 25 vintages es SINTETICA (31-dic de cada
-# año, 31-jul para 2026), derivada solo para evitar colision de vintage_id -- no es la fecha
-# real de publicacion de UT, que el portal no expone (ver la nota de cada vintage en
-# 08_vintages.csv y la fila de 03_series.csv). La dimension bitemporal de esta serie es por lo
-# tanto de grano ANUAL y de fecha APROXIMADA; Fase 4 debe tratarla como tal si evalua con datos
-# tal-como-se-conocian.
-#
-# RECAPTURAS DE UT (2026-09-30, ADR-007, nota de seguimiento de esa fecha): desde la primera
-# ventana trimestral un mismo año puede tener varios vintages -- el año en curso gana meses, un
-# año revisado se vuelve a bajar --, y cuenta el ULTIMO registrado de cada año, la misma
-# convencion de "vigente = ultima fila" aplicada por año. mapa_vintage_por_anio() ya no se
-# detiene ante un año con mas de un vintage.
+# SIE-sv, Fase 1 (2026-12-11): con UT salio la resolucion por AÑO (agregar_vintage_por_anio() y
+# mapa_vintage_por_anio()), que solo UT usaba (nota del 2026-12-11 en ADR-007).
 
 #' Lee catalogos/08_vintages.csv. Separada en su propia funcion para que
 #' tests/test-vintage-lib.R pueda pasarle un data.frame sintetico a las funciones de abajo sin
-#' tocar disco. `ruta` solo se cambia para leer un catalogo que no es el del repo (el repo de
-#' mentira de tests/test-ut-captura.R).
+#' tocar disco. `ruta` solo se cambia para leer un catalogo que no es el del repo.
 leer_vintages <- function(ruta = here::here("catalogos", "08_vintages.csv")) {
   read.csv(ruta, stringsAsFactors = FALSE, na.strings = "")
 }
@@ -84,10 +66,9 @@ filas_de_publicacion <- function(publicacion_id, vintages, conjunto = NULL) {
 
 #' vintage_id vigente de una publicacion_id: la ULTIMA fila de 08_vintages.csv (append-only) o,
 #' con `conjunto`, el vintage que el conjunto declara para ella (debe ser exactamente uno: una
-#' publicacion con varios declarados es ambigua aca; las de un vintage por año se resuelven con
-#' mapa_vintage_por_anio()). Falla visible si la publicacion no tiene ninguna fila -- un
-#' predictor de L3 sin fila en 08_vintages.csv es un catalogo inconsistente que esta columna no
-#' debe encubrir con un valor vacio.
+#' publicacion con varios declarados es ambigua aca). Falla visible si la publicacion no tiene
+#' ninguna fila -- un predictor de L3 sin fila en 08_vintages.csv es un catalogo inconsistente
+#' que esta columna no debe encubrir con un valor vacio.
 vintage_vigente <- function(publicacion_id, vintages, conjunto = NULL) {
   filas <- filas_de_publicacion(publicacion_id, vintages, conjunto)
   if (nrow(filas) == 0) {
@@ -172,57 +153,6 @@ agregar_vintage_constante <- function(serie, publicacion_ids, vintages, conjunto
                 conjunto = conjunto)
   serie$vintage_id <- paste(ids, collapse = " + ")
   serie
-}
-
-#' Agrega una columna `vintage_id` que varia por AÑO de referencia, para publicaciones
-#' capturadas UN ARCHIVO POR AÑO: cada fila hereda el vintage cuyo `periodo_referencia_max` cae
-#' en el mismo año que su `periodo`. Uso: UT.DEMANDA_ELEC.GWH.NSA.M/.Q (25 vintages, 2002-2026),
-#' cuya serie L1 se deriva de los 25 CSV anuales via src/transformacion/ut_demanda_serie.R --
-#' tomar el vintage "vigente" (la ultima fila) etiquetaria toda la serie con el archivo de 2026.
-#' Sirve igual para mensual (2002-M01) y trimestral (2002-Q1): la clave es el año, y ningun
-#' trimestre cruza el borde de año. Pura -- recibe el catalogo de vintages ya cargado.
-agregar_vintage_por_anio <- function(serie, publicacion_id, vintages, conjunto = NULL) {
-  mapa <- mapa_vintage_por_anio(publicacion_id, vintages, conjunto)
-  anio_obs <- substr(serie$periodo, 1, 4)
-  faltantes <- setdiff(unique(anio_obs), names(mapa))
-  if (length(faltantes) > 0) {
-    stop("FALLO VISIBLE ['", publicacion_id, "']: la serie tiene observaciones de ",
-         paste(faltantes, collapse = ", "), " y no hay vintage de ese año en ",
-         "catalogos/08_vintages.csv.")
-  }
-  serie$vintage_id <- unname(mapa[anio_obs])
-  serie
-}
-
-#' Mapa año -> vintage_id (vector nombrado por año de 4 digitos) de una publicacion capturada UN
-#' ARCHIVO POR AÑO. Separado de agregar_vintage_por_anio() el 2026-09-23 para que
-#' src/validacion/verificar_fuente_celda.R resuelva que archivo de L0 corresponde a cada año con
-#' la MISMA regla que usa L3 para etiquetar la columna vintage_id, en vez de repetirla. Falla
-#' visible si la publicacion no tiene vintages o si algun `periodo_referencia_max` no arranca con
-#' un año. Con varios vintages para un mismo año (recapturas: el año en curso gana meses, un año
-#' revisado se vuelve a bajar) toma el ULTIMO registrado de ese año, en el orden de las filas de
-#' 08_vintages.csv (append-only). Con `conjunto` solo cuentan los vintages que declara, y cada año
-#' debe tener uno solo. El resultado va ordenado por año. Pura.
-mapa_vintage_por_anio <- function(publicacion_id, vintages, conjunto = NULL) {
-  filas <- filas_de_publicacion(publicacion_id, vintages, conjunto)
-  if (nrow(filas) == 0) {
-    stop("FALLO VISIBLE: publicacion_id '", publicacion_id, "' no tiene ninguna fila en ",
-         "catalogos/08_vintages.csv -- no se puede resolver su vintage por año.")
-  }
-  anio_vintage <- substr(filas$periodo_referencia_max, 1, 4)
-  if (anyNA(anio_vintage) || any(!grepl("^[0-9]{4}$", anio_vintage))) {
-    stop("FALLO VISIBLE ['", publicacion_id, "']: `periodo_referencia_max` de 08_vintages.csv ",
-         "no arranca con un año de 4 digitos en todas sus filas -- esta resolucion por año ",
-         "exige esa convencion.")
-  }
-  if (!is.null(conjunto) && anyDuplicated(anio_vintage) > 0) {
-    stop("FALLO VISIBLE ['", publicacion_id, "']: el conjunto declara mas de un vintage para el ",
-         "mismo año (", paste(unique(anio_vintage[duplicated(anio_vintage)]), collapse = ", "),
-         "); un conjunto trae un vintage por año.")
-  }
-  ultimo_del_anio <- !duplicated(anio_vintage, fromLast = TRUE)
-  mapa <- setNames(filas$vintage_id[ultimo_del_anio], anio_vintage[ultimo_del_anio])
-  mapa[order(names(mapa))]
 }
 
 #' Agrega una columna `vintage_id` que varia por fila segun `publicacion_id_por_fila` (vector

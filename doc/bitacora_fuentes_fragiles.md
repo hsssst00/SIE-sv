@@ -451,3 +451,8 @@ diseño. La integridad se verifica por la vía cruzada offline
 una captura nueva requiere descarga manual repetida por Harold desde el
 formulario de UT, al ritmo real de publicación (anual), nunca recolección de
 volumen (regla 9).
+
+**Nota (2026-12-11, Fase 1 de SIE-sv, salida de UT).** Por esta restricción UT salió de SIE-sv: el cliente `siesv` no
+podría reconstruir la serie (decisión de Harold del 2026-11-25, enmienda de ADR-012). Sus filas salieron del manifiesto y
+de `08_vintages.csv`; los archivos siguen en el almacén privado. La entrada se conserva como historia y para
+`SIE-el-salvador`, donde la captura sigue.

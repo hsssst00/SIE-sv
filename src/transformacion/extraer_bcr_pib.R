@@ -6,9 +6,6 @@
 # ubicar mecánicamente cada serie en su archivo XLSX de data/L0_raw/, sin volver
 # a parsear el texto libre de fuente_celda.
 #
-# No cubre UT.DEMANDA_TOTAL_MENSUAL (ver src/transformacion/ut_demanda_serie.R,
-# extracción de 25 CSV, no de una celda XLSX).
-#
 # Salida: data/L1_staging/BCR_PIB_series_largo.csv en formato largo
 # (serie_id, periodo, valor, provisional) — una fila por observación, todas las
 # series apiladas. "provisional" marca trimestres publicados como preliminares

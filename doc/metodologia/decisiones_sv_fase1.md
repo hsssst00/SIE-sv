@@ -39,3 +39,15 @@ Esta sección se escribe el 2026-12-11, al abrir la Fase 1. Hasta entonces la de
    `CLAUDE.md` (regla 4) en el primer commit del PR de apertura, antes de usarla.
 6. **Forma de trabajo.** Como en la remediación de la Fase 0: el agente hace los commits, los PR, los merges (con el CI
    en verde) y los tags. El nombre del tag de cierre lo elige Harold.
+
+## Alcance de la salida de UT (Harold, 2026-12-11, en el chat)
+
+Al preparar el bloque B aparecieron dos puntos que la decisión del 2026-11-25 no cubría:
+
+1. **Mecanismos que solo usaba UT.** Los *vintages* «uno por año», el estado `MANUAL_PENDIENTE` de `make raw` y la
+   rama «CSV por año» de `verificar_fuente_celda.R` existían solo para UT; su política está en las notas de ADR-007
+   del 2026-09-30 y del 2026-10-02. **Salen junto con UT**, con nota fechada en ADR-007. Motivo: no llevar código
+   muerto a `siesv`, el mismo criterio de la limpieza de la etapa de escenario. Siguen en `SIE-el-salvador` y en el
+   historial de git.
+2. **`polite`.** Solo lo usaba `verificar_robots_ut.R`. **Sale ahora**, en el bloque B, de `DESCRIPTION`,
+   `scripts/bootstrap_renv.R` y `renv.lock` (`renv::snapshot()`), con nota en ADR-009.
