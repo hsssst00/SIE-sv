@@ -70,6 +70,11 @@ detiene en `validar_conjunto()`; un conjunto derivado sin UT (11 *vintages* de 1
   «FACTSHEET SIE El Salvador» de `make audit` pasan a `siesv`.
 - [ ] `make master` con el conjunto del bloque C da los mismos 17 «sha256 sin CR».
 
+**Nota (2026-12-11, restos de la salida de UT).** Dos cosas quedaron fuera del bloque B y se preguntan aquí: `dplyr`
+sigue en `DESCRIPTION` y en `bootstrap_renv.R` aunque ningún script lo usa (su último usuario, `ut_demanda_serie.R`,
+salió con UT), y `.github/workflows/ci.yml` sigue instalando `libgit2-dev`, que se agregó por `gert`, que salió con
+`polite` (nota del 2026-12-11 en ADR-009).
+
 ## E. Cierre
 - [ ] Registro de cierre en el índice de ADR, con su fecha, y `CITATION.cff` con la versión y la fecha del cierre.
 - [ ] Revisión independiente depositada en `doc/auditorias/`.

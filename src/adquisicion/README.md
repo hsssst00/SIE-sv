@@ -1,8 +1,10 @@
 # `src/adquisicion/` — diseño de los scripts de captura de L0
 
 > **SIE-sv (2026-11-22, ADR-011, bloque B2).** `fred.R`, `fmi.R`, `bm.R` y `cbo.R` salieron junto con sus filas del
-> manifiesto. Hoy solo se captura del portal del BCR y de la UT. Las menciones a FMI, FRED, BM, CBO y `httr2` que siguen
-> en este documento son históricas.
+> manifiesto. Las menciones a FMI, FRED, BM, CBO y `httr2` que siguen en este documento son históricas.
+>
+> **SIE-sv (2026-12-11, Fase 1, salida de UT).** `ut.R` y `verificar_robots_ut.R` salieron con UT (enmienda de ADR-012).
+> Hoy solo se captura del portal del BCR. Las menciones a UT y a `polite` que siguen en este documento son históricas.
 
 **Qué es esto.** El patrón que comparten los scripts de adquisición, decidido una vez para no
 reinventarlo en cada uno. No introduce ninguna decisión metodológica nueva: traduce a forma
@@ -46,9 +48,7 @@ src/adquisicion/
 ├── bcr_captura.R              # motor chromote de la familia vista-serie del portal
 ├── bcr.R                      # una funcion por publicacion del BCR (16)
 ├── bcr_sondear_publicacion.R  # sondeo liviano para inventario (Fase 1), no captura
-├── calendario_bcr_extraer.R   # calendario de divulgacion -> doc/, no L0
-├── ut.R                       # registro de la captura manual de UT (sin fetch en vivo)
-└── verificar_robots_ut.R      # verificacion de robots.txt con polite (regla 9)
+└── calendario_bcr_extraer.R   # calendario de divulgacion -> doc/, no L0
 ```
 
 Actualizado el 2026-08-28 (hallazgo M4 de la auditoria de Fase 2): este listado declaraba

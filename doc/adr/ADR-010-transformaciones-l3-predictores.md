@@ -258,3 +258,9 @@ ADR-011 declara vigente este ADR para las familias de la v1. Lo que aquí se ref
 HEGY (`src/analisis/estacionariedad.R`, `estacionariedad_reglas.R`, `hegy.R` y `hegy_reglas.R`) es historia: ese
 código salió de SIE-sv en el bloque B1 de la Fase 0 y sigue en `SIE-el-salvador`. Lo demás sigue vigente según
 ADR-011.
+
+## Nota de SIE-sv (2026-12-11, Fase 1) — salida de UT
+
+`UT.DEMANDA_ELEC` salió de SIE-sv con UT (enmienda del 2026-12-11 en ADR-012), junto con su transformación T011. La
+matriz de predictores de SIE-sv queda con siete familias: `IVAE`, `REMESAS` nominal y real, `IPP`, `EXPORT_FOB`, `ITCER`
+e `IPM`. Las menciones de UT en las notas anteriores se conservan sin editar.

@@ -31,3 +31,16 @@ Harold adopta esta senda tal como la escribió el agente el 2026-11-22: el prop�
 de cierre y lo que queda fuera de alcance. Deja de ser una propuesta que se puede reabrir. Un cambio posterior entra
 como nota fechada. Las tres lecturas del criterio de la Fase 0 que fija el registro de cierre (`doc/adr/README.md`)
 son de Harold desde el 2026-11-22; con esta nota, también lo es el criterio que leen.
+
+## Nota (2026-12-11, Fase 1 de SIE-sv) — criterios de las Fases 1 y 4 sin UT
+
+UT salió de SIE-sv (decisión de Harold del 2026-11-25; enmienda del 2026-12-11 en ADR-012), y con ella dos de los 19 CSV
+de L3. Harold fijó el 2026-12-11 cómo se leen los criterios:
+
+- **Fase 1.** «`make master` sigue dando los mismos sha256 que al cierre de la Fase 0» quiere decir que los 17 CSV que
+  quedan, construidos desde un conjunto declarado de *vintages* sin UT, tienen el mismo «sha256 sin CR» que en la tabla
+  de `doc/evidencia_verificacion_sv_fase0.md` (`doc/metodologia/decisiones_sv_fase1.md`, «Apertura», puntos 2 y 3).
+- **Fase 4.** «Las series de la v1» son las de SV0-02 sin la demanda eléctrica de la UT (nota del 2026-12-11 en
+  `doc/metodologia/decisiones_sv_fase0.md`).
+
+La tabla de fases se conserva sin editar.

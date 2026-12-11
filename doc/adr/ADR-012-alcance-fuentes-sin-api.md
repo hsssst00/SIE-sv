@@ -40,3 +40,33 @@ mejorar el flujo de trabajo con los datos que **no se pueden conseguir desde una
 - Agregar una fuente exige comprobar que no tiene API, crear su ficha y preguntar (regla 4). `doc/pendientes_fuentes.md`
   es el punto de partida, no un compromiso.
 - `SIE-el-salvador` y su almacén no cambian.
+
+## Enmienda — salida de UT (2026-12-11; decisión de Harold del 2026-11-25)
+
+**Decisión (Harold, 2026-11-25, en el chat).** La demanda eléctrica de la UT sale de SIE-sv. No se puede capturar de
+forma automática: la fuente es un formulario web, y su `robots.txt` y la regla 9 de `CLAUDE.md` obligan a capturarla a
+mano. Por eso el cliente `siesv` no podría reconstruirla en la máquina del usuario. Harold decidió que la salida fuera
+el primer cambio de la Fase 1 de SIE-sv, que se registrara como enmienda de este ADR y no como un ADR nuevo, y que las
+filas del registro se borraran como en B2 (ADR-011). La decisión se tomó en el chat y se registra aquí el 2026-12-11,
+cuando se ejecuta: bloque B de `doc/checklist_sv_fase1.md`; detalle en `doc/metodologia/decisiones_sv_fase1.md`.
+
+**Qué cambia.**
+- El punto 2 de la decisión queda en 19 publicaciones: las 17 del portal del BCR, el PIB retropolado 1990-2005 y el
+  IPC base 2009 de la ONEC. Sale la ficha `UT.DEMANDA_TOTAL_MENSUAL`, y `00_instituciones` queda con BCR y ONEC.
+- Salen del manifiesto y de `08_vintages.csv` las 26 filas de UT (de 79 a 53 filas), como excepción explícita a la
+  inmutabilidad del registro (nota del 2026-12-11 en ADR-007). Los 26 archivos siguen en el almacén
+  `hsssst00/SIE-sv-L0` y en el historial de git.
+- Salen la serie de UT de `03_series.csv`, la transformación T011 de `04_transformaciones.csv` y las dos series
+  maestras de `05_series_master.csv`. La L3 pasa de 19 a 17 CSV.
+- Salen el código y las pruebas de UT. Por decisión de Harold del 2026-12-11 salen también los mecanismos que solo UT
+  usaba (nota del 2026-12-11 en ADR-007) y el paquete `polite` (nota del 2026-12-11 en ADR-009).
+
+**Consecuencias.**
+- La consecuencia «`materializar-l0` y `sincronizar-l0` dejan de avisar archivos ajenos» deja de cumplirse para los
+  26 archivos de UT: siguen en el almacén sin fila en el manifiesto, y los dos objetivos los avisan. Es lo esperado
+  (manual, sección 10).
+- Mientras dure la transición del punto 4, `importar_registro_l0()` ignora las filas de UT de `SIE-el-salvador`,
+  porque UT ya no tiene ficha.
+- `SIE-el-salvador` y su almacén no cambian: la captura y el código de UT siguen allí.
+- Las familias de la v1 y los criterios de las Fases 1 y 4 cambian con notas del 2026-12-11 en SV0-02
+  (`doc/metodologia/decisiones_sv_fase0.md`) y en `doc/senda_sie_sv.md`.

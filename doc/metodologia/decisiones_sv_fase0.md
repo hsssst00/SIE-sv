@@ -61,3 +61,10 @@ del texto es la UTC. La fecha verificable es la del commit.
 El checklist, B1, rotula como «detalle delegado al agente; se puede reabrir» que el mecanismo `CONJUNTO=`/`SALIDA=` de
 `make master` se queda. El rótulo entró en `d2add61` (PR #2), antes de que la delegación se registrara en `CLAUDE.md`
 (`723a443`, PR #5), y la adopción del 2026-11-23 no lo nombraba. Harold lo adopta: deja de ser una decisión delegada.
+
+## Nota (2026-12-11, Fase 1 de SIE-sv) — SV0-02 sin UT
+
+Por decisión de Harold del 2026-11-25 (enmienda del 2026-12-11 en ADR-012), la demanda eléctrica de la UT sale de las
+familias de la v1: no se puede capturar de forma automática, y el cliente no podría reconstruirla. Las familias de la v1
+quedan en PIB (oficial SA y SA propio), IVAE, remesas nominales y reales, exportaciones FOB, IPM, IPP e ITCER, en versión
+mensual y trimestral. La fila de SV0-02 se conserva sin editar.

@@ -396,3 +396,9 @@ SIE-sv no lo lleva, porque SIE-sv ya no usa FRED. Si FRED volviera, el aviso vue
 
 **Código que salió.** Este ADR cita `src/adquisicion/fred.R` y `01_publicaciones/CEPAL.CEPALSTAT.yaml`. En SIE-sv no
 existen; siguen en `SIE-el-salvador`.
+
+## Nota de SIE-sv (2026-12-11, Fase 1) — salida de UT
+
+UT salió del catálogo de SIE-sv (enmienda del 2026-12-11 en ADR-012). La enmienda del 2026-09-16 sobre sus condiciones
+queda como historia en SIE-sv y sigue rigiendo en `SIE-el-salvador`. En SIE-sv quedan BCR y ONEC; ninguna cambia de
+estado.

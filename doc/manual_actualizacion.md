@@ -115,13 +115,13 @@ La huella se guarda fuera del repo (`~` es tu carpeta de usuario) para que no en
 vez (regla 9). SIE-sv toma las filas y los archivos que le sirven con la sección 7.3. Cuando la Fase 7 de `SIE-el-salvador` cierre,
 SIE-sv pasa a ser el único lugar de captura y la sección 6 rige aquí.
 
-**Qué le sirve a SIE-sv** (ADR-012, anexo E): solo lo que no se consigue por una API. Son las 20 publicaciones con
-ficha en `catalogos/01_publicaciones/`. Doce alimentan la
-L3 de la v1. Ocho se registran sin L3 todavía y son candidatas para después de la v1 (SV0-02). FRED, FMI, BM y CBO no
+**Qué le sirve a SIE-sv** (ADR-012, anexo E): solo lo que no se consigue por una API. Son las 19 publicaciones con
+ficha en `catalogos/01_publicaciones/` (la demanda eléctrica de la UT salió el 2026-12-11, enmienda de ADR-012). Once
+alimentan la L3 de la v1. Ocho se registran sin L3 todavía y son candidatas para después de la v1 (SV0-02). FRED, FMI, BM y CBO no
 le sirven (SV0-05).
 
 **Cuándo:**
-- **Ventanas:** días 1 a 3 de cada mes (`make raw` completo), más la captura de UT en enero, abril, julio y octubre.
+- **Ventanas:** días 1 a 3 de cada mes (`make raw` completo).
   El calendario y la última ventana cumplida están en `doc/calendario_make_raw.md`.
 - **Calendario del BCR:** `doc/calendario_divulgacion_bcr.csv` anuncia día y mes de cada publicación.
   `system("make raw-calendario")` lo lee sin red y marca cada publicación `TOCA`, `NO_TOCA` o `SIN_CALENDARIO`.
@@ -137,7 +137,6 @@ le sirven (SV0-05).
    - `PASS`: la fuente sirve lo mismo que ya tienes. No hay nada que hacer.
    - `CAMBIO`: hay un vintage nuevo. Se captura en el paso 2.
    - `ERROR`: la fuente no respondió o respondió algo inesperado, y `make raw` se detiene. Ver la sección 10.
-   - `MANUAL_PENDIENTE`: UT, que se captura a mano (6.4).
 2. Por cada `CAMBIO`, **Consola de R**: carga `src/adquisicion/bcr.R` y llama a la función de la publicación
    (anexo D) con `fecha_publicacion` = `AAAA-MM-01` del mes en que la fuente la publicó. Ejemplo:
    ```r
@@ -178,15 +177,9 @@ vuelve a llamar a `capturar_d3()` con su `publicacion_id`.
 
 ### 6.4 UT (trimestral, a mano)
 
-El `robots.txt` de ut.com.sv prohíbe la captura automática, así que se baja a mano.
-1. `system("make raw")` muestra UT como `MANUAL_PENDIENTE`, con los años anteriores que no llegan a diciembre.
-2. Baja un CSV por año desde el formulario de Reportes Estadísticos de UT: el año en curso (salvo en enero) y cada año
-   anterior que no llegue a diciembre.
-3. **Consola de R:** `source("src/adquisicion/ut.R")` y registra cada archivo con `registrar_ut_demanda_anual(ruta,
-   anio)`, o varios a la vez con `registrar_ut_demanda_lote()`. La salida dice si fue vintage nuevo, fecha de captura
-   por colisión o idéntico al anterior (este último no se registra).
-4. Si entró el primer archivo de un año nuevo, actualiza `fin` de `UT.DEMANDA_ELEC.GWH.NSA.M` en
-   `catalogos/03_series.csv`; si no, `make trace` falla.
+La demanda eléctrica de la UT salió de SIE-sv el 2026-12-11 (enmienda de ADR-012): no se puede capturar de forma
+automática, y el cliente `siesv` no podría reconstruirla. Su captura sigue en `SIE-el-salvador`. La sección se conserva
+para no cambiar la numeración.
 
 ## 7. Registrar lo capturado
 
@@ -280,9 +273,9 @@ Después de cada PR de captura fusionado en `SIE-el-salvador`:
 | `registrar_descarga()` se detiene porque el vintage ya existe | Ya estaba capturado | No lo fuerces; anótalo |
 | `FALLO VISIBLE [materializar-l0]: ... SIE_L0_STORE no esta definida` | Falta la variable o R no se reinició | Sección 3, pasos 2 a 4 |
 | `AVISO: N archivo(s) en el almacen sin fila en el manifiesto` | El almacén de SIE-sv tiene archivos que el manifiesto no registra | No borres nada; anótalo y pregunta |
+| El mismo `AVISO` con 26 archivos `UT_demanda_total_*` | Son los de UT: salieron del registro el 2026-12-11 y siguen en el almacén (enmienda de ADR-012) | Es lo esperado; no borres nada |
 | `FALTA_EN_ALMACEN` | El almacén no tiene un archivo del manifiesto | `git pull` en el almacén; si sigue, avisa |
 | `FALLO VISIBLE [importar-registro]` | El registro de SIE-sv divergió del de origen | No edites nada; anótalo y pregunta |
-| La L3 de UT se detiene | Un año anterior al último no trae 12 meses | Sección 6.4, paso 2 |
 | `make trace` da `FAIL` | Una serie no coincide con su celda en L0 | No edites nada; anótalo y pregunta |
 | `unexpected string constant` en la consola | Se pegó en la consola de R un comando de terminal (`Rscript -e '...'`) | En la consola usa `testthat::test_dir("tests")` |
 | `Segmentation fault` al final de `make test` en Windows | Fallo al cerrar R, no de las pruebas | `testthat::test_dir("tests")` en la consola |
@@ -303,7 +296,7 @@ Después de cada PR de captura fusionado en `SIE-el-salvador`:
   guarda datos, solo el reporte); L3, series maestras.
 - **Almacén de L0:** repositorio privado con los archivos crudos. SIE-sv tiene el suyo, `hsssst00/SIE-sv-L0`
   (ADR-012); `SIE-el-salvador` usa `hsssst00/SIE-el-salvador-L0`.
-- **`PASS`, `CAMBIO`, `ERROR`, `MANUAL_PENDIENTE`:** resultados de `make raw` (sección 6.1). **`NUEVO_PERIODO`:**
+- **`PASS`, `CAMBIO`, `ERROR`:** resultados de `make raw` (sección 6.1). **`NUEVO_PERIODO`:**
   resultado de `make raw-rapido`.
 
 ## Anexo B — Objetivos del `Makefile` que usa este manual
@@ -320,8 +313,7 @@ salida, duración y dudas. La bitácora no se edita después; las correcciones v
 
 Todas están en `src/adquisicion/bcr.R` y reciben un solo argumento, `fecha_publicacion` (`"AAAA-MM-01"`). Es la tabla
 `FUNCION_DESCARGA_D3` de `src/adquisicion/captura_d3_lib.R`. El tramo retropolado del PIB
-(`BCR.PIB_T.SERIE_RETROPOLADA_1990_2005`) es un archivo estático de captura manual y no está en esta tabla. UT se
-registra con `registrar_ut_demanda_anual()` o `registrar_ut_demanda_lote()` (sección 6.4).
+(`BCR.PIB_T.SERIE_RETROPOLADA_1990_2005`) es un archivo estático de captura manual y no está en esta tabla.
 
 | `publicacion_id` | Función |
 |---|---|
@@ -355,3 +347,7 @@ Calculado el 2026-11-22 desde `catalogos/03_series.csv`, `catalogos/05_series_ma
 
 **No sirven a SIE-sv:** todas las de FRED, FMI, BM y CBO. Salieron del registro en el bloque B2 (ADR-011) y
 `importar_registro_l0()` las ignora.
+
+**Nota (2026-12-11, Fase 1 de SIE-sv, salida de UT).** `UT.DEMANDA_TOTAL_MENSUAL` salió del catálogo y del registro
+(enmienda de ADR-012). Desde esa fecha alimentan la L3 de la v1 las otras 11 de la primera lista. Como ya no tiene
+ficha, `importar_registro_l0()` ignora sus filas de `SIE-el-salvador`.

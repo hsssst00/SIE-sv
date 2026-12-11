@@ -337,3 +337,11 @@ plan.
 el 2026-11-22 con `make sincronizar-l0` (F7-14), después de que una primera sincronización dejara el commit sin push
 (PR #114). `verificar_l0_fisico` 97/97. Manifiesto y `08_vintages.csv` pasan de 92 a 97 filas; las 92 anteriores no
 cambian.
+
+## Nota del 2026-12-11 — salida de UT (Fase 1 de SIE-sv)
+
+UT salió de SIE-sv (decisión de Harold del 2026-11-25, enmienda de ADR-012). La «Ventana trimestral de UT» de la nota del
+2026-09-30 y el estado `MANUAL_PENDIENTE` de `make raw` ya no rigen aquí; la captura de UT sigue en `SIE-el-salvador`.
+Manifiesto y `08_vintages.csv` pasan de 79 a 53 filas: salen las 26 de `UT.DEMANDA_TOTAL_MENSUAL`, como excepción
+explícita a su inmutabilidad (nota del 2026-12-11 en ADR-007). Las demás no cambian. Los 26 archivos siguen en el
+almacén privado `hsssst00/SIE-sv-L0`.
