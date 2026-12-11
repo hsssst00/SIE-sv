@@ -69,11 +69,13 @@ UT»), y el bloque suma:
 
 Comprobado en memoria el 2026-12-11: con el registro sin UT, `data/conjuntos/bloque_d.csv` (36 *vintages*, 25 de UT) se
 detiene en `validar_conjunto()`; un conjunto derivado sin UT (11 *vintages* de 11 publicaciones) pasa.
-- [ ] Conjunto declarado sin UT, derivado de `bloque_d.csv` con `scripts/armar_conjunto.R`. Cómo se conserva, si
-  `data/conjuntos/` está en `.gitignore`: se pregunta.
-- [ ] `make master` con `CONJUNTO=`/`SALIDA=` sobre ese conjunto: los 17 CSV tienen el mismo «sha256 sin CR» que la
-  evidencia de la Fase 0. Evidencia nueva en `doc/`.
+- [x] Conjunto declarado sin UT, derivado de `bloque_d.csv` con `scripts/armar_conjunto.R`. Cómo se conserva, si
+  `data/conjuntos/` está en `.gitignore`: se pregunta. Harold decidió el 2026-12-11 (`decisiones_sv_fase1.md`,
+  «Referencia»): `doc/referencia/conjunto_fase1.csv`, 11 *vintages*, «sha256 sin CR» `b9075926…b2a0`.
+- [x] `make master` con `CONJUNTO=`/`SALIDA=` sobre ese conjunto: los 17 CSV tienen el mismo «sha256 sin CR» que la
+  evidencia de la Fase 0. Evidencia nueva en `doc/`: `doc/evidencia_referencia_sv_fase1.md` (17/17, 2026-12-11).
 - [ ] Después de fijar la referencia: importar el PR #117 de `SIE-el-salvador` si ya se fusionó (punto 4 de «Apertura»).
+  Al 2026-12-11 sigue abierto.
 
 ## D. Traslado del código a `siesv` (SV0-01)
 - [ ] Fichas SV1-xx sobre la forma del paquete: nombre en `DESCRIPTION` y en el `.Rproj`, estructura de `R/`, cómo
