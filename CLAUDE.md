@@ -12,9 +12,10 @@ modelos y las proyecciones quedaron en `hsssst00/SIE-el-salvador`, del que este 
 
 ## Estado del proyecto
 
-Fase 0 de SIE-sv cerrada el 2026-11-22 (separación; tag `v0.1.0-fase0`). La Fase 1 (núcleo `siesv`) todavía no se abre.
-Senda en `doc/senda_sie_sv.md`, decisiones en `doc/metodologia/decisiones_sv_fase0.md` y tablero en
-`doc/checklist_sv_fase0.md`. Las Fases 0 a 7 de `SIE-el-salvador` son historia heredada (`doc/historico/`, con sus
+Fase 0 de SIE-sv cerrada el 2026-11-22 (separación; tag `v0.1.0-fase0`). Fase 1 de SIE-sv (núcleo `siesv`)
+abierta el 2026-12-11. Senda en `doc/senda_sie_sv.md`. Decisiones y tablero de la Fase 0 en
+`doc/metodologia/decisiones_sv_fase0.md` y `doc/checklist_sv_fase0.md`; los de la Fase 1, en
+`doc/metodologia/decisiones_sv_fase1.md` y `doc/checklist_sv_fase1.md`. Las Fases 0 a 7 de `SIE-el-salvador` son historia heredada (`doc/historico/`, con sus
 cierres en `doc/historico/cierres_SIE-el-salvador.md`). Ver `doc/adr/README.md` para el estado de cada ADR y ADR-011
 para cuáles de los heredados siguen vigentes.
 
@@ -39,6 +40,12 @@ para cuáles de los heredados siguen vigentes.
    cubre solo los bloques o fichas que nombra al registrarse. Un bloque que se agrega después al checklist (como C2
    en la Fase 0) queda fuera hasta que se registre aquí. Lo que haga falta fijar antes de registrar una delegación
    se pregunta.
+
+   **Delegación de la Fase 1 de SIE-sv (Harold, 2026-12-11).** Harold delega al agente los detalles de ejecución de
+   los bloques A (apertura) y B (salida de UT) de `doc/checklist_sv_fase1.md`. El bloque D (traslado del código a
+   `siesv`) entra en la delegación solo cuando Harold haya visto redactadas las fichas SV1 y se registre aquí, con sus
+   códigos. Los bloques C (referencia) y E (cierre) no se delegan. Cada detalle delegado se rotula «delegado al agente;
+   se puede reabrir». La delegación termina con el cierre de la Fase 1.
 5. **El stack es R, cerrado (ADR-009).** No introduzcas Python u otro lenguaje salvo que exista un ADR posterior que lo autorice explícitamente.
 6. **Todo script de descarga (`src/adquisicion/`) debe fallar de forma visible, no silenciosa**, ante cambios de estructura de la fuente — conforme al principio de inmutabilidad de L0.
 7. **La validación falla, no advierte** (§3.5 de la senda metodológica heredada, `doc/historico/senda_metodologica.md`). Un catálogo que no cumple su esquema detiene el pipeline.
