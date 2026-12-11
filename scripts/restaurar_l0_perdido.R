@@ -43,7 +43,7 @@
 #   Rscript scripts/restaurar_l0_perdido.R aplicar 4  # ... solo las primeras 4 de la lista
 #   Rscript scripts/restaurar_l0_perdido.R aplicar 4 --omitir=BCR.ITCER,BCR.IPP
 #   Rscript scripts/restaurar_l0_perdido.R aplicar --omitir-no-bcr   # restaura solo el BCR e
-#                                      informa los ausentes de otras fuentes (UT, manual)
+#                                      informa los ausentes de otras fuentes
 #
 # --omitir= existe por la regla 9 de CLAUDE.md, no por comodidad. Una publicacion cuya
 # recaptura ya probo ser IRRECUPERABLE seguira figurando como ausente hasta que se decida que

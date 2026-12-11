@@ -6,9 +6,9 @@
 # evaluacion ni de ningun corte concreto; quien arme el conjunto decide que vintages entran.
 #
 # FORMATO. CSV con dos columnas, `publicacion_id,vintage_id`, una fila por vintage declarado.
-# Una publicacion tiene UN vintage, salvo las capturadas un archivo por año (hoy solo UT, ver
-# PUBLICACIONES_POR_ANIO), que traen uno por año de cobertura. Se recomienda guardarlos en
-# data/conjuntos/ (en .gitignore).
+# Cada publicacion lleva UN vintage. (Hasta el 2026-12-11 las capturadas un archivo por año --solo
+# UT-- traian uno por año; salieron con UT, nota del 2026-12-11 en ADR-007.) Se recomienda
+# guardarlos en data/conjuntos/ (en .gitignore).
 #
 # COMO LO USA EL PIPELINE. `make master CONJUNTO=<ruta.csv> SALIDA=<dir>` exporta SIE_CONJUNTO y
 # SIE_SALIDA; cada script de la cadena lee conjunto_activo() y escribe con ruta_capa(). Sin esas
@@ -20,11 +20,6 @@
 # un extractor corrido solo tambien quede protegido.
 
 source(here::here("src", "transformacion", "vintage_lib.R"))
-
-# Publicaciones capturadas UN ARCHIVO POR AÑO: unicas que pueden traer varios vintages en un
-# conjunto (uno por año). Debe coincidir con PUBLICACION_UT de ut_demanda_lib.R (lo comprueba
-# tests/test-conjunto.R).
-PUBLICACIONES_POR_ANIO <- "UT.DEMANDA_TOTAL_MENSUAL"
 
 # Capas vigentes bajo data/: ninguna puede ser (ni contener) la SALIDA de un conjunto.
 CAPAS_VIGENTES <- c("L0_raw", "L1_staging", "L2_validated", "L3_master", "L4_experiments")
@@ -98,8 +93,7 @@ publicaciones_necesarias <- function(catalogo_series, catalogo_master = NULL, co
 
 #' Valida un conjunto contra los catalogos y L0. Falla visible (stop) si:
 #'  - un vintage_id no existe en 08_vintages.csv o no pertenece a su publicacion_id;
-#'  - una publicacion que no es de PUBLICACIONES_POR_ANIO trae mas de un vintage, o una que si lo
-#'    es trae dos del mismo año;
+#'  - una publicacion trae mas de un vintage;
 #'  - su archivo no esta en L0 o su sha256 crudo difiere del manifiesto (verificar_sha256_l0());
 #'  - alguna publicacion de `necesarias` queda sin vintage.
 #' Las publicaciones sobrantes (no necesarias) se permiten -un conjunto generado sobre toda L0
@@ -120,13 +114,10 @@ validar_conjunto <- function(conjunto, vintages, manifiesto, dir_l0, necesarias)
   por_pub <- split(conjunto$vintage_id, conjunto$publicacion_id)
   for (pub in names(por_pub)) {
     ids <- por_pub[[pub]]
-    if (length(ids) == 1) next
-    if (!pub %in% PUBLICACIONES_POR_ANIO) {
+    if (length(ids) > 1) {
       stop("FALLO VISIBLE: el conjunto declara ", length(ids), " vintages para '", pub,
-           "' (", paste(ids, collapse = ", "), "); solo las publicaciones por año (",
-           paste(PUBLICACIONES_POR_ANIO, collapse = ", "), ") admiten varios.")
+           "' (", paste(ids, collapse = ", "), "); cada publicacion lleva uno solo.")
     }
-    mapa_vintage_por_anio(pub, vintages, conjunto)  # stop() si dos vintages caen en el mismo año
   }
   for (vid in conjunto$vintage_id) verificar_sha256_l0(vid, vintages, dir_l0, manifiesto)
   faltan <- setdiff(necesarias, conjunto$publicacion_id)

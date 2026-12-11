@@ -65,7 +65,6 @@ endif
 master: validate
 	Rscript src/transformacion/validar_conjunto.R
 	Rscript src/transformacion/extraer_bcr_pib.R
-	Rscript src/transformacion/ut_demanda_serie.R
 	Rscript src/transformacion/extraer_bcr_ivae.R
 	Rscript src/transformacion/extraer_bcr_remesas.R
 	Rscript src/transformacion/extraer_onec_ipc.R

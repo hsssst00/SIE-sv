@@ -31,7 +31,7 @@ TOLERANCIA_AGREGADOS <- 0.05
 #' Corre la batería de validaciones L2 sobre un data frame L1 ya cargado.
 #' @param l1 data frame con columnas serie_id, periodo, valor, provisional.
 #' @param catalogo data frame de 03_series.csv, YA filtrado a las series que
-#'   corresponden a este L1 (sin UT.DEMANDA_TOTAL_MENSUAL).
+#'   corresponden a este L1.
 #' @return list(errores = character vector de mensajes, vacío si todo cumple;
 #'   agente = el ptblank_agent de los checks 1-4 ya interrogado, para quien
 #'   necesite el reporte unificado más allá del mensaje de FALLO).
