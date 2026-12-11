@@ -11,7 +11,7 @@ Orden de los bloques y lectura del criterio sin UT: `doc/metodologia/decisiones_
   propio, antes de usarla.
 - [x] Este checklist, `doc/metodologia/decisiones_sv_fase1.md` y el estado «Fase 1 de SIE-sv abierta el 2026-12-11» en
   `README.md` y `CLAUDE.md`. Estructura de los dos archivos: delegado al agente; se puede reabrir.
-- [ ] PR de apertura fusionado con el CI en verde.
+- [x] PR de apertura fusionado con el CI en verde (#15, `7857183`, 2026-12-11).
 
 ## B. Salida de UT (decisión de Harold del 2026-11-25)
 
@@ -32,6 +32,21 @@ falta un *vintage* que el pipeline necesita.
   en el chat el 2026-11-25.
 - [ ] Verificación: `testthat` sin FAIL, `src/validacion/validate_catalogs.R`, `validar_integridad_catalogos.R` y
   `scripts/auditoria_mecanica.R`.
+
+**Nota (2026-12-11, alcance de la salida de UT).** Al preparar el bloque, UT apareció también en mecanismos que solo
+ella usaba y en una dependencia. Harold decidió (`doc/metodologia/decisiones_sv_fase1.md`, «Alcance de la salida de
+UT»), y el bloque suma:
+- [ ] Salen los mecanismos que solo usaba UT: los *vintages* «uno por año» (`PUBLICACIONES_POR_ANIO` de
+  `conjunto_lib.R`, `VINTAGE_POR_ANIO` de `l3_predictores.R`, `agregar_vintage_por_anio()` y `mapa_vintage_por_anio()`
+  de `vintage_lib.R`), el estado `MANUAL_PENDIENTE` de `make raw` (`manual_pendiente.R`, su parte de
+  `scripts/verificar_l0.R` y `tests/test-manual-pendiente.R`) y la rama «CSV por año» de
+  `src/validacion/verificar_fuente_celda.R`. Nota en ADR-007.
+- [ ] `polite` sale de `DESCRIPTION`, `scripts/bootstrap_renv.R` y `renv.lock` (`renv::snapshot()`). Nota en ADR-009.
+- [ ] Las menciones de UT en comentarios y documentos de los archivos que se quedan (`estructurar_fuente_celda.R`,
+  `restaurar_l0_perdido.R`, extractores y validadores del BCR, `src/adquisicion/README.md`, `catalogos/README.md`,
+  `README.md`) se corrigen donde describen el estado actual.
+- [ ] Verificación de la curación: `make master` con `CONJUNTO=`/`SALIDA=` sobre el conjunto sin UT. Los 17 CSV que
+  quedan tienen el mismo «sha256 sin CR» que en la evidencia de la Fase 0.
 
 ## C. Referencia de sha256
 
