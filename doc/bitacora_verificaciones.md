@@ -593,3 +593,15 @@ consistentes. **B1 queda cerrado**: los 12 archivos de L0 del lote del 2026-08-2
   como directorio real, `test-conjunto.R` da 0 FAIL (27 pruebas): es un artefacto del montaje, no del cambio. El SKIP
   es `test-adquisicion.R:263` (no hay `zip` en el sandbox).
 - Notas: corridas del agente en el sandbox de Windows (R 4.6.1, biblioteca de `renv` de la copia de Harold).
+
+## 2026-12-11 — salida de UT (Fase 1 de SIE-sv, bloque B); rama `salida-ut-sv-f1`, commit `4a9c419`
+
+- **Cambio en el verificador:** sale la rama «CSV por año» (`verificar_fila_csv_por_anio()`), que solo usaba
+  `UT.DEMANDA_TOTAL_MENSUAL`, y con ella los argumentos `inicio`, `fin` y `vintages` de `verificar_fila()` (decisión de
+  Harold del 2026-12-11; nota del 2026-12-11 en ADR-007). La rama `.xlsx` no cambia.
+- **Cambio en el catálogo:** `03_series.csv` pasa de 106 a 105 filas (sale `UT.DEMANDA_ELEC.GWH.NSA.M`); el manifiesto,
+  de 79 a 53 filas (salen las 26 de UT).
+- **Corrida, PC de Harold (`malo`, R 4.6.1, biblioteca de `renv` del proyecto), L0 completa (53/53 en
+  `verificar_l0_fisico.R`)** → **105 PASS / 0 FAIL / 0 NO_VERIFICABLE / 0 FUERA_DE_ALCANCE** (de 105), código de
+  salida 0.
+- Notas: corrida del agente por SSH, sin *sandbox*. Su resultado se usa en el bloque B de `doc/checklist_sv_fase1.md`.
