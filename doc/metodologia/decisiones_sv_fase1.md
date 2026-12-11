@@ -51,3 +51,12 @@ Al preparar el bloque B aparecieron dos puntos que la decisión del 2026-11-25 n
    historial de git.
 2. **`polite`.** Solo lo usaba `verificar_robots_ut.R`. **Sale ahora**, en el bloque B, de `DESCRIPTION`,
    `scripts/bootstrap_renv.R` y `renv.lock` (`renv::snapshot()`), con nota en ADR-009.
+
+## Referencia (Harold, 2026-12-11, en el chat)
+
+1. **Dónde se conserva el conjunto.** Se versiona fuera de `data/`, en `doc/referencia/conjunto_fase1.csv`: solo tiene
+   ids de *vintages*, ningún dato, y `data/conjuntos/` sigue fuera de git.
+2. **Cómo se arma.** Con `scripts/armar_conjunto.R` sobre la L3 de la verificación del bloque B, comprobando que da las
+   mismas 11 filas que `data/conjuntos/bloque_d.csv` sin las de UT.
+
+Resultado en `doc/evidencia_referencia_sv_fase1.md`.
