@@ -25,4 +25,5 @@ Imports:
     stringr
 Suggests:
     testthat,
-    pkgload
+    pkgload,
+    codetools

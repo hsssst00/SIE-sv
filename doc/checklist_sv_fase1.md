@@ -133,6 +133,8 @@ Resueltos por SV1-07 y SV1-09: `dplyr` sale de `DESCRIPTION` y `libgit2-dev` sal
 **Pregunta abierta (2026-12-12).** Una guarda de CI con `codetools::findGlobals()` habría detectado lo de
 `TRIM_ROMANO` sin correr el pipeline, pero `codetools` no está en `renv.lock`, y agregarlo es un cambio de dependencias
 que las fichas no cubren. Se pregunta.
+**Resuelta (2026-12-12, Harold):** `codetools` entra en `Suggests`, `bootstrap_renv.R` y `renv.lock`, y la guarda está en
+`tests/test-paquete.R` (`decisiones_sv_fase1.md`, «Cierre y guarda de `codetools`»).
 
 ## E. Cierre
 - [ ] Registro de cierre en el índice de ADR, con su fecha, y `CITATION.cff` con la versión y la fecha del cierre.
