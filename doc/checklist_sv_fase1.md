@@ -80,7 +80,7 @@ detiene en `validar_conjunto()`; un conjunto derivado sin UT (11 *vintages* de 1
 ## D. Traslado del código a `siesv` (SV0-01)
 - [ ] Fichas SV1-xx sobre la forma del paquete: nombre en `DESCRIPTION` y en el `.Rproj`, estructura de `R/`, cómo
   llama el `Makefile` al paquete, dónde viven las pruebas, qué pasa con las guardas actuales y efecto en `renv.lock`.
-  Las decide Harold.
+  Las decide Harold. Borrador del agente: `doc/metodologia/fichas_sv1.md` (SV1-01 a SV1-09, 2026-12-12).
 - [ ] Delegación del bloque D registrada en `CLAUDE.md`, con los códigos de las fichas, antes de usarla.
 - [ ] Se mueven (no se copian) desde `src/` la captura, la curación L1→L3 y la validación.
 - [ ] Heredado de la Fase 0 (checklist, bloque B): limpiar en `conjunto_lib.R` la etapa de escenario
