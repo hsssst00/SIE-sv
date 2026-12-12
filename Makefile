@@ -55,7 +55,7 @@ sincronizar-l0:
 # <dir>/L1_staging, <dir>/L2_validated y <dir>/L3_master, sin tocar la L1/L2/L3 vigentes. Ambas
 # variables se exigen juntas; SALIDA no puede caer en una capa vigente de data/ (se recomienda
 # data/conjuntos/<nombre>/, en .gitignore). Sin ellas, todo igual que siempre. El primer paso
-# valida el conjunto ENTERO antes de escribir nada (src/transformacion/validar_conjunto.R).
+# valida el conjunto ENTERO antes de escribir nada (paso_validar_conjunto(), R/validar_conjunto.R).
 # Los nombres CONJUNTO/SALIDA llegan a los scripts como SIE_CONJUNTO/SIE_SALIDA.
 ifneq ($(strip $(CONJUNTO)$(SALIDA)),)
 export SIE_CONJUNTO := $(CONJUNTO)
@@ -63,24 +63,24 @@ export SIE_SALIDA := $(SALIDA)
 endif
 
 master: validate
-	Rscript src/transformacion/validar_conjunto.R
-	Rscript src/transformacion/extraer_bcr_pib.R
-	Rscript src/transformacion/extraer_bcr_ivae.R
-	Rscript src/transformacion/extraer_bcr_remesas.R
-	Rscript src/transformacion/extraer_onec_ipc.R
-	Rscript src/transformacion/extraer_bcr_ipp.R
-	Rscript src/transformacion/extraer_bcr_balanza_comercial.R
-	Rscript src/transformacion/extraer_bcr_itcer.R
-	Rscript src/transformacion/extraer_bcr_indices_precios_comercio_exterior.R
-	Rscript src/validacion/validar_l2_pib.R
-	Rscript src/validacion/validar_l2_predictores.R
-	Rscript src/transformacion/l3_pib_objetivo.R
-	Rscript src/transformacion/l3_predictores.R
+	Rscript scripts/paso.R paso_validar_conjunto
+	Rscript scripts/paso.R paso_extraer_bcr_pib
+	Rscript scripts/paso.R paso_extraer_bcr_ivae
+	Rscript scripts/paso.R paso_extraer_bcr_remesas
+	Rscript scripts/paso.R paso_extraer_onec_ipc
+	Rscript scripts/paso.R paso_extraer_bcr_ipp
+	Rscript scripts/paso.R paso_extraer_bcr_balanza_comercial
+	Rscript scripts/paso.R paso_extraer_bcr_itcer
+	Rscript scripts/paso.R paso_extraer_bcr_indices_precios_comercio_exterior
+	Rscript scripts/paso.R paso_validar_l2_pib
+	Rscript scripts/paso.R paso_validar_l2_predictores
+	Rscript scripts/paso.R paso_l3_pib_objetivo
+	Rscript scripts/paso.R paso_l3_predictores
 
 # Validación de esquema de catálogos (columnas/tipos) e integridad referencial entre ellos.
 validate:
-	Rscript src/validacion/validate_catalogs.R
-	Rscript src/validacion/validar_integridad_catalogos.R
+	Rscript scripts/paso.R paso_validate_catalogs
+	Rscript scripts/paso.R paso_validar_integridad_catalogos
 
 # Fase 3 — G1/G2 del checklist de cierre: trazabilidad valor -> celda contra L0, certificada
 # como target y no solo a mano (senda §4, "cada valor de la base maestra puede rastrearse hasta
@@ -92,7 +92,7 @@ validate:
 # CLAUDE.md: cada corrida real se asienta en doc/bitacora_verificaciones.md, en el mismo commit
 # que usa su resultado -- correr este target no exime de esa entrada.
 trace:
-	Rscript src/validacion/verificar_fuente_celda.R
+	Rscript scripts/paso.R paso_verificar_fuente_celda
 
 test:
 	Rscript -e 'testthat::test_dir("tests")'

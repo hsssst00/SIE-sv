@@ -50,7 +50,7 @@
 # hacer con su fila, y el script la reintentaria en cada tanda: eso es golpear el portal para
 # obtener un resultado que ya se conoce. Se omite explicitamente, nombrandola.
 
-source("src/adquisicion/lib_adquisicion.R")
+if (!isNamespaceLoaded("siesv")) pkgload::load_all(here::here(), quiet = TRUE)  # siesv (SV1-05)
 
 .ARGS <- commandArgs(trailingOnly = TRUE)
 .APLICAR <- isTRUE(length(.ARGS) >= 1 && tolower(.ARGS[1]) == "aplicar")
@@ -137,7 +137,7 @@ if (is.finite(.MAX) && .MAX < nrow(ausentes)) {
           " ausentes. Volver a correr para continuar con el resto.")
 }
 
-source("src/adquisicion/bcr.R")  # arrastra bcr_captura.R (chromote)
+# (bcr.R y bcr_captura.R ya estan en siesv; antes se cargaban aqui con source().)
 
 resultados <- data.frame(publicacion_id = character(), estado = character(),
                          detalle = character(), stringsAsFactors = FALSE)

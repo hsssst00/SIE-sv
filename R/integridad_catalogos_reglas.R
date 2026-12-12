@@ -1,6 +1,6 @@
 # Reglas de integridad referencial ENTRE catálogos (no dentro de una tabla, como L2), separadas
 # en una función pura para que tests/test-integridad-catalogos.R las ejerza con datos sintéticos
-# sin tocar disco. src/validacion/validar_integridad_catalogos.R hace el I/O (leer los catálogos
+# sin tocar disco. R/validar_integridad_catalogos.R hace el I/O (leer los catálogos
 # y los stems de 01_publicaciones/02_metodologias, reportar, fallar) y llama a
 # validar_integridad_catalogos() definida acá.
 #
@@ -35,7 +35,6 @@
 # PIB.NSA.CONCAT.Q quedó sin registrar en 05_series_master.csv y ninguna de las seis aristas
 # anteriores lo veía).
 
-library(pointblank)
 
 .multi <- function(v) {                               # separador coma-espacio, igual que antes
   v <- trimws(v)
@@ -84,7 +83,7 @@ validar_integridad_catalogos <- function(series, transf, master, vintages, ruptu
     rupturas$series_afectadas, rupturas$tipo_referencia, serie_ids, pubs
   )
 
-  # --- Registro de pasos por agente: mismo patrón que src/validacion/l2_pib_reglas.R
+  # --- Registro de pasos por agente: mismo patrón que R/l2_pib_reglas.R
   # (registrar() con nombre -> índice de paso), porque get_agent_report() de pointblank 0.12.4
   # no expone las etiquetas de `label=` como columna propia -- hay que rastrear el índice del
   # paso a mano para poder traducirlo a un mensaje legible después de interrogate(). ---
@@ -105,7 +104,7 @@ validar_integridad_catalogos <- function(series, transf, master, vintages, ruptu
   # si `preconditions` filtra TODAS las filas (todas vacías), pointblank 0.12.4 no pasa
   # vacuamente: el paso queda `eval == "ERROR"` (verificado empíricamente, mismo tipo de
   # limitación ya documentado para L2). Mismo patrón que los `if (...)` de registro condicional
-  # en src/validacion/l2_pib_reglas.R. ---
+  # en R/l2_pib_reglas.R. ---
   reg_series <- .nuevo_registro()
   agente_series <- create_agent(tbl = series, label = "Integridad: 03_series")
   agente_series <- reg_series$registrar("publicacion_id", agente_series |>

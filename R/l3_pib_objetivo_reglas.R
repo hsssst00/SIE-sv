@@ -2,7 +2,7 @@
 # (target_primary y target_robustness en catalogos/05_series_master.csv).
 # Separadas del script que toca disco (l3_pib_objetivo.R) para que
 # tests/test-l3-pib-objetivo.R las ejerza con datos sintéticos, mismo patrón
-# que src/validacion/l2_pib_reglas.R + validar_l2_pib.R.
+# que R/l2_pib_reglas.R + validar_l2_pib.R.
 #
 # Implementa:
 #   T001_CONCAT_PIB_NSA (catalogos/04_transformaciones.csv) — concatenar_pib_nsa().

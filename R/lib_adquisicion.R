@@ -1,7 +1,7 @@
 # lib_adquisicion.R
 #
-# Funcion compartida para todos los scripts de src/adquisicion/. Implementa el
-# contrato descrito en src/adquisicion/README.md, seccion 3 (borrador aprobado el
+# Funcion compartida para toda la captura (antes src/adquisicion/, hoy R/). Implementa el
+# contrato descrito en doc/adquisicion.md, seccion 3 (borrador aprobado el
 # 2026-08-18, incorporado al repositorio el 2026-08-21): descargar, calcular
 # checksum, comparar contra el manifiesto, registrar si cambio, nunca sobrescribir
 # (senda S3.1; reglas 1 y 6 de CLAUDE.md).
@@ -9,17 +9,20 @@
 # Esta funcion NO decide como se pide el dato (eso lo hace cada script por
 # institucion) - solo que hacer con la respuesta una vez obtenida.
 
-library(digest)
 
 ruta_manifiesto <- "data/L0_raw/manifiesto.csv"
 ruta_vintages <- "catalogos/08_vintages.csv"
 dir_l0 <- "data/L0_raw"
 
-leer_manifiesto <- function() {
-  if (!file.exists(ruta_manifiesto)) {
-    stop("No se encuentra ", ruta_manifiesto, " - no correr este script fuera de la raiz del repo.")
+# manifiesto.csv de L0 como lo lee todo el pipeline: todo texto. SIE-sv, Fase 1 (2026-12-12, SV1-04): es la unica
+# leer_manifiesto(). Junta la de este archivo (sin argumentos, con la comprobacion de existencia) y la de
+# vintage_lib.R (con `dir_l0`); sin argumento lee el mismo archivo que antes.
+leer_manifiesto <- function(dir_l0 = "data/L0_raw") {
+  ruta <- file.path(dir_l0, "manifiesto.csv")
+  if (!file.exists(ruta)) {
+    stop("No se encuentra ", ruta, " - no correr este script fuera de la raiz del repo.")
   }
-  read.csv(ruta_manifiesto, stringsAsFactors = FALSE, colClasses = "character")
+  read.csv(ruta, stringsAsFactors = FALSE, colClasses = "character")
 }
 
 calcular_sha256_raw <- function(contenido_crudo) {
@@ -104,7 +107,7 @@ registrar_descarga <- function(fuente, publicacion_id, url, descripcion_archivo,
   }
 
   # Paso 2: checksums. sha256 crudo para integridad del archivo; sha256_norm para
-  # identidad de vintage (ver src/adquisicion/README.md §2.3 y ADR-007, nota 2026-08-21).
+  # identidad de vintage (ver doc/adquisicion.md §2.3 y ADR-007, nota 2026-08-21).
   sha256_nuevo <- calcular_sha256_raw(contenido_crudo)
   sha256_norm_nuevo <- calcular_sha256_norm(contenido_crudo, extension)
   tamano_bytes <- length(contenido_crudo)

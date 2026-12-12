@@ -74,7 +74,7 @@ git_head <- tryCatch({
 
 # ── cabecera ───────────────────────────────────────────────────────────────────
 cat(strrep("-", 66), "\n")
-cat(sprintf("  FACTSHEET  SIE El Salvador  |  %s\n",
+cat(sprintf("  FACTSHEET  SIE-sv (siesv)  |  %s\n",
             format(Sys.time(), "%Y-%m-%d %H:%M:%S")))
 cat(sprintf("  HEAD: %-12s |  scripts/auditoria_mecanica.R\n", git_head))
 cat(strrep("-", 66), "\n")

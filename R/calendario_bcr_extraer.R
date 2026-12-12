@@ -29,8 +29,6 @@
 # (ver lib_adquisicion.R). El uso legítimo de este calendario es decidir
 # CUÁNDO intentar una captura, no QUÉ fecha declarar una vez capturada.
 
-library(readxl)
-library(stringr)
 
 extraer_calendario_bcr <- function(ruta_xlsx) {
   hoja <- read_excel(ruta_xlsx, col_names = FALSE, .name_repair = "minimal")

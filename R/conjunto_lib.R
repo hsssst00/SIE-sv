@@ -15,11 +15,10 @@
 # variables todo sigue exactamente como antes (L1/L2/L3 en data/).
 #
 # GUARDAS (todas con stop(), regla 7 de CLAUDE.md): validar_conjunto() corre ANTES de escribir
-# nada (src/transformacion/validar_conjunto.R, primer paso de `make master`); ademas
+# nada (R/validar_conjunto.R, primer paso de `make master`); ademas
 # archivo_l0_vigente() reverifica el sha256 de cada archivo en el momento de usarlo, de modo que
 # un extractor corrido solo tambien quede protegido.
 
-source(here::here("src", "transformacion", "vintage_lib.R"))
 
 # Capas vigentes bajo data/: ninguna puede ser (ni contener) la SALIDA de un conjunto.
 CAPAS_VIGENTES <- c("L0_raw", "L1_staging", "L2_validated", "L3_master", "L4_experiments")
@@ -46,49 +45,13 @@ leer_conjunto <- function(ruta) {
   conjunto
 }
 
-#' Publicaciones de catalogos/03_series.csv que solo alimentan series maestras de rol `escenario`
-#' (Fase 6, F6-18) o `referencia` (2026-10-22, F6-10): todas sus series aparecen en
-#' `series_insumo_ids` de filas de esos dos roles de 05_series_master.csv y en ninguna de otro rol.
-#' La referencia comparte la publicacion FMI.WEO con las variables de escenario y la misma etapa. Pura.
-publicaciones_de_escenario <- function(catalogo_series, catalogo_master) {
-  tokens <- function(x) unique(trimws(unlist(strsplit(x[!is.na(x)], ",", fixed = TRUE))))
-  es_esc <- !is.na(catalogo_master$rol) & catalogo_master$rol %in% c("escenario", "referencia")
-  solo_esc <- setdiff(tokens(catalogo_master$series_insumo_ids[es_esc]),
-                      tokens(catalogo_master$series_insumo_ids[!es_esc]))
-  en_esc <- catalogo_series$serie_id %in% solo_esc
-  sort(setdiff(unique(catalogo_series$publicacion_id[en_esc]),
-               unique(catalogo_series$publicacion_id[!en_esc])))
-}
-
-#' (SIE-sv, B2: ya no hay series de escenario; se limpia en la Fase 1.)
-#' ¿Corre la etapa de escenario (extraer_escenarios.R y l3_escenarios.R) con este conjunto? Sin
-#' conjunto (pipeline vigente), si. Con un conjunto, si declara TODAS las publicaciones de
-#' escenario; no, si no declara ninguna (un corte anterior a Fase 6, como corte_fase5.csv, que se
-#' congelo antes de que existieran y debe seguir reproduciendose). Declarar solo algunas es
-#' stop(): la etapa es todo o nada (F6-18-d, delegada al agente). Pura.
-etapa_escenario_activa <- function(conjunto, publicaciones_escenario) {
-  if (is.null(conjunto) || length(publicaciones_escenario) == 0) return(TRUE)
-  declaradas <- intersect(publicaciones_escenario, conjunto$publicacion_id)
-  if (length(declaradas) == 0) return(FALSE)
-  faltan <- setdiff(publicaciones_escenario, declaradas)
-  if (length(faltan) > 0) {
-    stop("FALLO VISIBLE: el conjunto declara una parte de las publicaciones de escenario (",
-         paste(declaradas, collapse = ", "), ") y le faltan ", paste(faltan, collapse = ", "),
-         ". La etapa de escenario es todo o nada (F6-18-d).")
-  }
-  TRUE
-}
-
 #' Publicaciones que el pipeline necesita: todas las publicacion_id de catalogos/03_series.csv.
 #' (Decision de interfaz, no metodologica: tests/test-conjunto.R comprueba que cada una aparece en
-#' algun extractor, y archivo_l0_vigente() falla al usarse si alguna falta.) Con
-#' `catalogo_master`, las publicaciones de escenario solo se exigen si la etapa de escenario corre
-#' con ese conjunto (etapa_escenario_activa()). Pura.
-publicaciones_necesarias <- function(catalogo_series, catalogo_master = NULL, conjunto = NULL) {
-  todas <- sort(unique(catalogo_series$publicacion_id))
-  if (is.null(catalogo_master)) return(todas)
-  esc <- publicaciones_de_escenario(catalogo_series, catalogo_master)
-  if (etapa_escenario_activa(conjunto, esc)) todas else setdiff(todas, esc)
+#' algun extractor, y archivo_l0_vigente() falla al usarse si alguna falta.) Pura.
+#' (SIE-sv, Fase 1, 2026-12-12: sale la etapa de escenario -publicaciones_de_escenario() y
+#' etapa_escenario_activa()-, que no se activaba desde B2; checklist de la Fase 0, bloque B.)
+publicaciones_necesarias <- function(catalogo_series) {
+  sort(unique(catalogo_series$publicacion_id))
 }
 
 #' Valida un conjunto contra los catalogos y L0. Falla visible (stop) si:

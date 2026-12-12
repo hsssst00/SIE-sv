@@ -4,7 +4,6 @@
 # nada ni tocar L0. Uso: inventario (Fase 1), no adquisición (Fase 2).
 # Reusa .BCR_BOOT/.BCR_CMP de bcr_captura.R - no reimplementa el montaje.
 
-source("src/adquisicion/bcr_captura.R")  # trae .BCR_BOOT, .BCR_CMP, .bcr_eval, .bcr_wait
 
 bcr_sondear_publicacion <- function(url, timeout_s = 60) {
   b <- ChromoteSession$new()

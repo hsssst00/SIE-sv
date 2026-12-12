@@ -18,8 +18,6 @@
 # status HTTP del archivo; se pasa el de la navegación y el gate real de forma es
 # verificacion_xlsx (firma PK) sobre los bytes.
 
-source("src/adquisicion/bcr_captura.R")
-source("src/adquisicion/lib_adquisicion.R")
 
 .bcr_nota_fecha_aproximada <- paste(
   "fecha_publicacion aproximada al mes de publicación; día 01 por convención",

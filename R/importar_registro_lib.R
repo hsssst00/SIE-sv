@@ -1,4 +1,4 @@
-# src/adquisicion/importar_registro_lib.R
+# R/importar_registro_lib.R
 #
 # Importa a SIE-sv las filas nuevas del registro de L0 de SIE-el-salvador (data/L0_raw/manifiesto.csv y
 # catalogos/08_vintages.csv). Mientras SIE-el-salvador no cierre su Fase 7, la captura se hace allá y SIE-sv toma solo

@@ -1,4 +1,4 @@
-# src/transformacion/fin_lectura_lib.R
+# R/fin_lectura_lib.R
 #
 # Fin de lectura por vintage (F6-19 de doc/historico/metodologia/decisiones_fase6.md, decision de Harold del
 # 2026-10-20). Los extractores L0 -> L1 de libros .xlsx del BCR y de la ONEC ubican cada serie con

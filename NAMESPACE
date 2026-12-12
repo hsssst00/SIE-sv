@@ -1,0 +1,9 @@
+# Escrito a mano (SIE-sv, Fase 1, SV1-07): sin roxygen2. No exporta nada: el pipeline y las pruebas cargan el
+# paquete con pkgload::load_all(), que deja visibles todas sus funciones (SV1-05). Los import() son los
+# paquetes que el codigo de src/ cargaba con library().
+import(chromote)
+import(digest)
+import(jsonlite)
+import(pointblank)
+import(readxl)
+import(stringr)

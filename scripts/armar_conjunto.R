@@ -11,7 +11,7 @@
 #   inferirlo sin riesgo de mezclar cortes (regla 4 de CLAUDE.md). Falla visible si falta o si el
 #   conjunto resultante no valida contra los catalogos y L0 (validar_conjunto()).
 
-source(here::here("src", "transformacion", "conjunto_lib.R"))
+if (!isNamespaceLoaded("siesv")) pkgload::load_all(here::here(), quiet = TRUE)  # siesv (SV1-05)
 
 args <- commandArgs(trailingOnly = TRUE)
 if (length(args) < 2 || length(args) > 3) {

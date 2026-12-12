@@ -1,6 +1,6 @@
 # tests/test-conjunto.R
 #
-# Pruebas del conjunto de vintages declarado (PR-3): src/transformacion/conjunto_lib.R y el
+# Pruebas del conjunto de vintages declarado (PR-3): R/conjunto_lib.R y el
 # argumento `conjunto` de vintage_lib.R. Todo con catalogos, manifiesto y
 # archivos SINTETICOS en un directorio temporal: no se toca L0 ni los catalogos reales (salvo las
 # comprobaciones de cobertura, que solo LEEN texto del repo). La no-regresion contra la L1/L3
@@ -9,8 +9,6 @@
 
 library(testthat)
 
-source(here::here("src", "transformacion", "vintage_lib.R"))
-source(here::here("src", "transformacion", "conjunto_lib.R"))
 
 # --- Escenario sintetico ------------------------------------------------------------------------
 # PUB_A: dos vintages (v1 y v2). PUB_B: uno. Cada archivo existe en `dir_l0` y el manifiesto
@@ -224,14 +222,14 @@ test_that("SALIDA no puede caer en una capa vigente ni ser data/ mismo", {
 test_that("cada publicacion de 03_series.csv aparece en algun extractor de L1", {
   series <- read.csv(here::here("catalogos", "03_series.csv"), stringsAsFactors = FALSE, na.strings = "")
   necesarias <- publicaciones_necesarias(series)
-  fuentes <- list.files(here::here("src", "transformacion"), pattern = "^extraer_.*\\.R$", full.names = TRUE)
+  fuentes <- list.files(here::here("R"), pattern = "^extraer_.*\\.R$", full.names = TRUE)
   texto <- paste(unlist(lapply(fuentes, readLines, warn = FALSE)), collapse = "\n")
   sin_extractor <- necesarias[!vapply(necesarias, function(p) grepl(p, texto, fixed = TRUE), logical(1))]
   expect_equal(sin_extractor, character(0))
 })
 
 test_that("los extractores seleccionan su archivo de L0 solo con archivo_l0_vigente()", {
-  extractores <- list.files(here::here("src", "transformacion"), pattern = "^extraer_.*\\.R$", full.names = TRUE)
+  extractores <- list.files(here::here("R"), pattern = "^extraer_.*\\.R$", full.names = TRUE)
   expect_equal(length(extractores), 8L)   # 8 en SIE-sv: extraer_escenarios.R salio con el bloque B2 (2026-11-22)
   for (f in extractores) {
     txt <- paste(readLines(f, warn = FALSE), collapse = "\n")
@@ -244,5 +242,5 @@ test_that("los extractores seleccionan su archivo de L0 solo con archivo_l0_vige
 test_that("make master valida el conjunto antes de escribir nada", {
   mk <- readLines(here::here("Makefile"), warn = FALSE)
   i <- grep("^master:", mk)
-  expect_equal(trimws(mk[i + 1]), "Rscript src/transformacion/validar_conjunto.R")
+  expect_equal(trimws(mk[i + 1]), "Rscript scripts/paso.R paso_validar_conjunto")
 })

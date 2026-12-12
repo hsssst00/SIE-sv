@@ -1,21 +1,20 @@
 # Reglas de la batería L2 para BCR_PIB_series_largo.csv, factorizadas en una
 # función pura para que tests/test-validar-l2-pib.R pueda ejercerlas con datos
-# sintéticos sin pasar por el archivo real. src/validacion/validar_l2_pib.R
+# sintéticos sin pasar por el archivo real. R/validar_l2_pib.R
 # hace el I/O (leer L1 y el catálogo, reportar, fallar) y llama a validar_l2()
 # definida acá. Ver ese archivo para la descripción de cada uno de los 5 checks
 # (senda metodológica §3.5).
 #
 # Checks 1-4 (esquema, integridad referencial, duplicados, continuidad) viven en
-# src/validacion/l2_serie_larga_reglas.R (2026-09-17, remediación del hallazgo I1 de la
+# R/l2_serie_larga_reglas.R (2026-09-17, remediación del hallazgo I1 de la
 # revisión independiente: eran agnósticos al PIB y la batería original no corría sobre las
-# ocho series predictoras -- ver src/validacion/validar_l2_predictores.R, que usa el mismo
+# ocho series predictoras -- ver R/validar_l2_predictores.R, que usa el mismo
 # módulo). Este archivo llama a validar_l2_serie_larga() para esos cuatro y agrega el check 5
 # encima, que sí es específico del PIB nominal (identidad contable del enfoque de producción) y
 # no tiene equivalente agnóstico -- se calcula aparte, en R base, sin pasar por el agente
 # pointblank de los checks 1-4 (fusionar agentes a mitad de interrogate() no está soportado
 # limpiamente en pointblank 0.12.4).
 
-source(here::here("src", "validacion", "l2_serie_larga_reglas.R"))
 
 VAB_RAMAS <- c(
   "BCR.VAB_AGRICULTURA.NOM.NSA.Q", "BCR.VAB_MINAS.NOM.NSA.Q", "BCR.VAB_MANUFACTURA.NOM.NSA.Q",

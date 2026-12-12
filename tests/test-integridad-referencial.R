@@ -9,9 +9,9 @@
 # ALCANCE REDUCIDO (2026-09-17, decisión #4 de doc/historico/checklist_fase3.md): este
 # archivo cubría originalmente 7 aristas FK. Las 6 que son tabulares (columna de
 # un catálogo CSV que debe resolver contra otro) se migraron a
-# src/validacion/validar_integridad_catalogos.R (pointblank, corre en
+# R/validar_integridad_catalogos.R (pointblank, corre en
 # `make validate`, falla de forma visible por regla 7 de CLAUDE.md) — ver ese
-# archivo y src/validacion/integridad_catalogos_reglas.R para el detalle. Queda
+# archivo y R/integridad_catalogos_reglas.R para el detalle. Queda
 # SOLO la arista de acá, que no es tabular (son archivos .yaml, no una tabla
 # CSV) y por eso no calza con create_agent(tbl=...) de pointblank — mismo motivo
 # estructural que dejó los checks de huecos/identidad de L2 en R base.

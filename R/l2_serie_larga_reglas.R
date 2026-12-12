@@ -1,7 +1,7 @@
 # Bateria L2 generica para una serie larga (serie_id, periodo, valor, provisional) de cualquier
 # frecuencia trimestral o mensual -- checks 1-4 de la senda metodologica S3.5 (esquema,
 # integridad referencial con el catalogo, duplicados, continuidad), factorizados fuera de
-# src/validacion/l2_pib_reglas.R.
+# R/l2_pib_reglas.R.
 #
 # Motivo (hallazgo I1 de la revision independiente 2026-09-17): la bateria original solo cubria
 # BCR_PIB_series_largo.csv (por diseño, ver PUBLICACIONES_PIB en validar_l2_pib.R); las ocho
@@ -15,7 +15,6 @@
 #
 # freq: "Q" (periodo "YYYY-Qn") o "M" (periodo "YYYY-Mnn").
 
-library(pointblank)
 
 .periodo_regex <- function(freq) {
   switch(freq,

@@ -1,11 +1,10 @@
 # tests/test-integridad-catalogos.R
 #
-# Ejercita src/validacion/integridad_catalogos_reglas.R con datos sintéticos, sin tocar disco.
+# Ejercita R/integridad_catalogos_reglas.R con datos sintéticos, sin tocar disco.
 # Mismo patrón que tests/test-validar-l2-pib.R. No duplica tests/test-integridad-referencial.R,
 # que sigue cubriendo (con datos REALES) la parte que esta función no toca: 01_publicaciones/*.yaml.
 
 library(testthat)
-source(here::here("src", "validacion", "integridad_catalogos_reglas.R"))
 
 .caso_base <- function() {
   list(

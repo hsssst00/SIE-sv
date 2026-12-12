@@ -4,7 +4,7 @@
 # Dos llamadas, sin preguntas interactivas: funcionan en la consola, con Ctrl+Enter, en un chunk o con
 # Rscript. Desde la raiz del repo:
 #
-#     source("src/adquisicion/captura_d3.R")
+#     source("R/captura_d3.R")
 #     planear_d3()                                   # una pasada de raw-rapido y la tabla de candidatas
 #     capturar_d3("BCR.GOBIERNO_CENTRAL_CONSOLIDADO") # solo la publicacion que nombras
 #
@@ -14,12 +14,10 @@
 # termina con quit()) e imprime la nota para doc/backlog_captura_vintages.md. Un fallo de captura no se
 # reintenta: la publicacion queda para la ventana.
 
-source("src/adquisicion/verificacion_rapida.R")
-source("src/adquisicion/captura_d3_lib.R")
-source("src/transformacion/vintage_lib.R")   # leer_vintages
 
-# Plan del dia. Volver a cargar este archivo no lo borra; solo planear_d3() lo reemplaza.
-if (!exists(".estado_d3", inherits = FALSE)) .estado_d3 <- new.env()
+# Plan del dia. Solo planear_d3() lo reemplaza. (SIE-sv, Fase 1: en el paquete este archivo no se vuelve a
+# cargar con source(); volver a cargar el paquete si lo borra.)
+.estado_d3 <- new.env()
 
 planear_d3 <- function(hoy = Sys.Date()) {
   message("== Una pasada de raw-rapido (regla 9) ==")
@@ -52,11 +50,10 @@ planear_d3 <- function(hoy = Sys.Date()) {
 capturar_d3 <- function(publicacion_id, hoy = Sys.Date()) {
   fila <- validar_captura_d3(.estado_d3$plan, publicacion_id, leer_vintages(), hoy,
                              .estado_d3$capturadas, .estado_d3$fallidas)
-  funciones <- new.env()
-  source("src/adquisicion/bcr.R", local = funciones)
+  # SIE-sv, Fase 1 (2026-12-12): las funciones de bcr.R ya estan en el paquete; antes se cargaban aqui con source().
   message("== Capturando ", publicacion_id, " con ", fila$comando, " ==")
   ok <- tryCatch({
-    do.call(get(fila$funcion, envir = funciones), list(fila$fecha_publicacion))
+    do.call(get(fila$funcion, envir = topenv(), mode = "function"), list(fila$fecha_publicacion))
     TRUE
   }, error = function(e) {
     message("FALLO de captura: ", conditionMessage(e))

@@ -1,7 +1,7 @@
 # Reglas puras de transformacion L1 -> L3 para la matriz de predictores (ADR-010), separadas
 # del script que toca disco (l3_predictores.R) para que tests/test-l3-predictores.R las ejerza
-# con datos sinteticos, mismo patron que src/validacion/l2_pib_reglas.R y
-# src/transformacion/l3_pib_objetivo_reglas.R.
+# con datos sinteticos, mismo patron que R/l2_pib_reglas.R y
+# R/l3_pib_objetivo_reglas.R.
 #
 # ADR-010 fija: tempdisagg para desagregacion temporal (frecuencia baja -> alta, con serie
 # indicadora si existe), deflactacion caso por caso, sin tratamiento de outlier propio en L3

@@ -12,7 +12,7 @@
 #
 # "Vigente" = ULTIMA fila del manifiesto para esa publicacion_id (append-only), misma
 # convencion que registrar_descarga() paso 3, scripts/verificar_l0.R y
-# src/validacion/verificar_fuente_celda.R. La columna es CONSTANTE dentro de cada archivo para
+# R/verificar_fuente_celda.R. La columna es CONSTANTE dentro de cada archivo para
 # toda publicacion con un solo vintage en el catalogo, y VARIA por periodo en un caso:
 #
 # - PIB.SA.PROPIO.Q: el empalme RETRO+nativo (T001) hace que el vintage dependa de cual de las
@@ -138,10 +138,7 @@ verificar_sha256_l0 <- function(vintage_id, vintages, dir_l0 = "data/L0_raw",
 }
 .sha256_verificados <- new.env(parent = emptyenv())
 
-#' manifiesto.csv de L0 como lo lee todo el pipeline: todo texto.
-leer_manifiesto <- function(dir_l0 = "data/L0_raw") {
-  read.csv(file.path(dir_l0, "manifiesto.csv"), stringsAsFactors = FALSE, colClasses = "character")
-}
+# leer_manifiesto() esta en lib_adquisicion.R (SV1-04: una sola definicion).
 
 #' Agrega una columna `vintage_id` constante a `serie` (data.frame con columna `periodo`),
 #' resuelta como el vintage vigente de cada publicacion_id en `publicacion_ids`, unidos con

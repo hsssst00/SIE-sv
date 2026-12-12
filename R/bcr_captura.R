@@ -34,8 +34,6 @@
 # función en la página: el valor correcto es "xlsx", no "excel".
 # =============================================================================
 
-library(chromote)
-library(jsonlite)
 
 .BCR_EXPORT_ARG <- "xlsx"
 
@@ -312,7 +310,7 @@ bcr_capturar_xlsx <- function(url, formula = "0", timeout_s = 240,
 
 # -----------------------------------------------------------------------------
 # bcr_sondear_ultimo_periodo()
-#   Nivel 2 de `make raw-rapido` (src/adquisicion/verificacion_rapida.R). Carga la pagina de
+#   Nivel 2 de `make raw-rapido` (R/verificacion_rapida.R). Carga la pagina de
 #   la publicacion y lee el ultimo periodo que sirve la fuente en /api/rangos/<idPublic>,
 #   SIN cambiar a modo tabular, filtrar ni exportar: no renderiza la tabla. Devuelve
 #   list(id_publicacion, ultimo_periodo) con el periodo en formato 2026-T2 / 2026-M07.
