@@ -60,3 +60,24 @@ Al preparar el bloque B aparecieron dos puntos que la decisión del 2026-11-25 n
    mismas 11 filas que `data/conjuntos/bloque_d.csv` sin las de UT.
 
 Resultado en `doc/evidencia_referencia_sv_fase1.md`.
+
+## Forma del paquete: fichas SV1 (Harold, 2026-12-12, en el chat)
+
+Harold vio el borrador `doc/metodologia/fichas_sv1.md` (PR #18) y aceptó todas sus recomendaciones:
+
+| Ficha | Decisión |
+|---|---|
+| SV1-01 | `siesv.Rproj`; `Version: 0.1.0.9000`, que sube con cada tag de cierre; licencia con la convención de R (texto completo en `LICENSE.md`, `LICENSE` de dos líneas, `License: MIT + file LICENSE`); `Title`, `Description` y `Authors@R` los redacta el agente desde `README.md`. |
+| SV1-02 | Todo `src/` pasa a `R/` con `git mv`, con el mismo nombre de archivo; `src/` desaparece. `scripts/` se queda y carga el paquete. |
+| SV1-03 | Una función por script de entrada, con el nombre del archivo; el `Makefile` conserva sus pasos. |
+| SV1-04 | Colisiones de nombres resueltas de forma mecánica, sin cambiar la lógica: una sola copia de las idénticas, las tres variantes de `extraer_serie()` renombradas y un solo `leer_manifiesto(dir_l0 = "data/L0_raw")`. |
+| SV1-05 | El pipeline carga el paquete con `pkgload::load_all()`; no se instala y `renv.lock` no cambia por esto. |
+| SV1-06 | Las rutas (`here::here()` y relativas a la raíz) se quedan como están; la raíz explícita es de la Fase 2. |
+| SV1-07 | `NAMESPACE` a mano, con `import()` de los paquetes que hoy se cargan con `library()` y sin exportar nada; sin `roxygen2`. `dplyr`, `xml2` y `duckdb` salen de `Imports` y de `bootstrap_renv.R` (notas en ADR-009 y ADR-005); `testthat` pasa a `Suggests`. |
+| SV1-08 | `tests/` sigue plano; un `tests/helper-siesv.R` carga el paquete y las pruebas dejan los `source()`. |
+| SV1-09 | `libgit2-dev` sale de `ci.yml`; sin `R CMD check` en la Fase 1. |
+
+**Corrección del agente a SV1-07 (2026-12-12).** La ficha decía que esos cambios no movían `renv.lock`. Es cierto para
+`dplyr` (lo traen `pointblank` y otros) y para `xml2` (lo trae `gt`), pero no para `duckdb`, que ningún otro paquete
+requiere: `renv::snapshot()` lo saca del lock. Harold decidió, el mismo día, que **`duckdb` sale también de `renv.lock`**,
+con nota en ADR-005.
