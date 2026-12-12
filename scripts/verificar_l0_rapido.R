@@ -1,6 +1,6 @@
 # scripts/verificar_l0_rapido.R
 # `make raw-rapido`: PRECHECK barato de las publicaciones del portal del BCR. NO reemplaza a
-# `make raw` (ver el limite en src/adquisicion/verificacion_rapida.R: no ve revisiones de
+# `make raw` (ver el limite en R/verificacion_rapida.R: no ve revisiones de
 # valores de periodos viejos). No captura nada ni toca L0 ni los catalogos.
 #
 #     Rscript scripts/verificar_l0_rapido.R              # nivel 1 + nivel 2
@@ -10,9 +10,7 @@
 # el navegador solo para lo que el nivel 1 no descarta. Un ERROR de fuente detiene el script
 # de forma visible (regla 6); NUEVO_PERIODO no es un fallo: es la senal de capturar.
 
-source("src/adquisicion/lib_adquisicion.R")
-source("src/transformacion/vintage_lib.R")         # leer_vintages
-source("src/adquisicion/verificacion_rapida.R")
+if (!isNamespaceLoaded("siesv")) pkgload::load_all(here::here(), quiet = TRUE)  # siesv (SV1-05)
 
 alcance <- local({
   a <- commandArgs(trailingOnly = TRUE)
@@ -60,7 +58,6 @@ trabajo$periodo_fuente <- NA_character_   # ultimo periodo que sirve la fuente (
 errores <- character()
 a_sondear <- trabajo$estado1 != "NO_TOCA"
 if (alcance == "todo" && any(a_sondear)) {
-  source("src/adquisicion/bcr_captura.R")
   message("\nNivel 2 (sondeo, navegador) - ", sum(a_sondear), " publicacion(es)\n")
   for (i in which(a_sondear)) {
     pid <- trabajo$publicacion_id[i]

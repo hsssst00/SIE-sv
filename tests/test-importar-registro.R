@@ -1,7 +1,6 @@
 # tests/test-importar-registro.R
-# Importacion de filas del registro de L0 desde SIE-el-salvador (src/adquisicion/importar_registro_lib.R).
+# Importacion de filas del registro de L0 desde SIE-el-salvador (R/importar_registro_lib.R).
 
-source(here::here("src", "adquisicion", "importar_registro_lib.R"))
 
 .reg <- function(enc, filas) {
   t <- tempfile(fileext = ".csv"); writeLines(c(enc, filas), t)

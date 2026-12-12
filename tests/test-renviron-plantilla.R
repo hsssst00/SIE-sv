@@ -8,7 +8,7 @@
 
 test_that(".Renviron.example documenta toda variable SIE_* o FRED_* que lee el codigo", {
   archivos <- c(
-    list.files(here::here("src"), pattern = "\\.R$", recursive = TRUE, full.names = TRUE),
+    list.files(here::here("R"), pattern = "\\.R$", recursive = TRUE, full.names = TRUE),
     list.files(here::here("scripts"), pattern = "\\.R$", recursive = TRUE, full.names = TRUE)
   )
   expect_gt(length(archivos), 0L)

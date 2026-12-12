@@ -1,5 +1,4 @@
 library(testthat)
-source(here::here("src", "validacion", "l2_pib_reglas.R"))
 
 catalogo_base <- data.frame(
   serie_id = c(VAB_RAMAS, "BCR.VAB.NOM.NSA.Q", "BCR.IMPUESTOS_NETOS.NOM.NSA.Q", "BCR.PIB.NOM.NSA.Q"),

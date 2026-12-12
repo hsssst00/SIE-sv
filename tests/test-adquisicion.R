@@ -13,7 +13,6 @@
 
 library(testthat)
 
-source(here::here("src", "adquisicion", "lib_adquisicion.R"))
 
 .COLS_MANIFIESTO <- paste(
   c("archivo", "fuente", "url", "fecha_descarga", "sha256", "sha256_norm",
@@ -24,7 +23,7 @@ source(here::here("src", "adquisicion", "lib_adquisicion.R"))
     "notas"), collapse = ",")
 
 # Literales exactos que registrar_descarga() escribe en alcance_revision. La igualdad
-# literal es el mecanismo de deteccion de deriva del proyecto (src/adquisicion/README.md
+# literal es el mecanismo de deteccion de deriva del proyecto (doc/adquisicion.md
 # S3), asi que se declaran con escape unicode: la raya larga es U+2014, no un guion, y no
 # debe depender de como cada maquina interprete la codificacion de este archivo.
 .LIT_PRIMERA <- "primera captura — sin vintage previo con el cual comparar"
@@ -190,7 +189,7 @@ test_that("falla si el archivo destino ya existe (regla 1: L0 es inmutable)", {
 # El manifiesto es append-only con UNA FILA POR VINTAGE. Que una publicacion tenga varias
 # filas es el estado NORMAL en cuanto la captura prospectiva de ADR-007 hace su trabajo.
 # Esta prueba fija esa expectativa: hasta el 2026-08-28,
-# src/validacion/verificar_fuente_celda.R trataba ese caso como FAIL ("deberia ser unico").
+# R/verificar_fuente_celda.R trataba ese caso como FAIL ("deberia ser unico").
 
 test_that("con varios vintages previos, compara contra el ULTIMO, no contra el primero", {
   con_repo_temporal({

@@ -27,3 +27,10 @@ El prompt original establece que "nunca deberán proponerse procesos manuales si
 - La eventual migración a base de datos relacional (extensión diferida) es un *script* de carga, no un rediseño del modelo conceptual.
 - Si se requiere una interfaz de edición cómoda, se exporta una vista a hoja de cálculo, pero la fuente de verdad permanece en texto plano.
 - El pipeline debe fallar —no advertir— ante incumplimientos de esquema, conforme a §3.5 de la senda metodológica.
+
+## Nota de SIE-sv (2026-12-12, Fase 1) — `duckdb`
+
+El artefacto DuckDB consolidado que prevé este ADR no llegó a construirse: ningún código de SIE-sv usa `duckdb`. Con
+la ficha SV1-07, el paquete sale de `DESCRIPTION` y de `scripts/bootstrap_renv.R`, y también de `renv.lock`, porque
+ningún otro paquete lo requiere (decisión de Harold del 2026-12-12, `doc/metodologia/decisiones_sv_fase1.md`). La
+decisión de este ADR no cambia: si el artefacto se construye, `duckdb` vuelve a declararse con él.

@@ -4,5 +4,5 @@
 # Ficha F7-14 de doc/historico/metodologia/decisiones_fase7.md. Correr despues de cada captura y antes del PR
 # que registra el manifiesto. `make materializar-l0` sigue siendo la via para una maquina nueva.
 
-source("src/adquisicion/sincronizacion_l0_lib.R")
+if (!isNamespaceLoaded("siesv")) pkgload::load_all(here::here(), quiet = TRUE)  # siesv (SV1-05)
 sincronizar_l0()

@@ -7,7 +7,7 @@
 # Rscript scripts/check_l0_integrity.R y make sincronizar-l0, que sube los archivos al almacen de SIE-sv.
 # Manual de actualizacion, seccion 7.3.
 
-source("src/adquisicion/importar_registro_lib.R")
+if (!isNamespaceLoaded("siesv")) pkgload::load_all(here::here(), quiet = TRUE)  # siesv (SV1-05)
 args <- commandArgs(trailingOnly = TRUE)
 if (length(args) < 2) {
   stop("FALLO VISIBLE [importar-registro]: uso: importar_registro_l0.R <SIE-el-salvador> <SIE-el-salvador-L0> [plan]",

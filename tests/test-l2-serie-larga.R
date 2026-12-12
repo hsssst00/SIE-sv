@@ -1,9 +1,8 @@
-# Ejercita src/validacion/l2_serie_larga_reglas.R con datos sintéticos de frecuencia mensual --
+# Ejercita R/l2_serie_larga_reglas.R con datos sintéticos de frecuencia mensual --
 # el caso que tests/test-validar-l2-pib.R no cubre (esa ejercita validar_l2(), que fija freq="Q").
 # Mismo patrón: catálogo mínimo, L1 sintético válido, y una mutación por caso.
 
 library(testthat)
-source(here::here("src", "validacion", "l2_serie_larga_reglas.R"))
 
 catalogo_base <- data.frame(serie_id = c("BCR.IVAE.VOL.SA.M"), stringsAsFactors = FALSE)
 

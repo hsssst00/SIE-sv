@@ -1,11 +1,10 @@
 # tests/test-vintage-lib.R
 #
-# Ejercita src/transformacion/vintage_lib.R con un catalogo de vintages sintetico, sin tocar
+# Ejercita R/vintage_lib.R con un catalogo de vintages sintetico, sin tocar
 # disco -- mismo patron que tests/test-l3-predictores.R. Cubre la columna `vintage_id` que
 # E3/D4 (cierre de Fase 3) agrega a data/L3_master/.
 
 library(testthat)
-source(here::here("src", "transformacion", "vintage_lib.R"))
 
 .vintages_sinteticos <- function() {
   data.frame(

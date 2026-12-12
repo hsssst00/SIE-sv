@@ -1,11 +1,10 @@
 # tests/test-verificacion-rapida.R
 #
-# Pruebas de la logica pura de `make raw-rapido` (src/adquisicion/verificacion_rapida.R):
+# Pruebas de la logica pura de `make raw-rapido` (R/verificacion_rapida.R):
 # nivel 1 por calendario y comparacion del nivel 2. Calendario sintetico; sin red ni navegador.
 
 library(testthat)
 
-source(here::here("src", "adquisicion", "verificacion_rapida.R"))
 
 .cal <- data.frame(
   variable = c("Índice Subyacente de Inflación (ISI) Base dic. 2009.", rep("Índice Subyacente de Inflación (ISI) Base dic. 2009.", 2)),

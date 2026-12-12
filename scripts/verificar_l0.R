@@ -48,7 +48,7 @@
 # completa, no con la barata. `plan` existe para poder revisar la cobertura -y que este
 # script carga sin errores- sin gastar una sola peticion a ninguna fuente.
 
-source("src/adquisicion/lib_adquisicion.R")  # calcular_sha256_norm, leer_manifiesto
+if (!isNamespaceLoaded("siesv")) pkgload::load_all(here::here(), quiet = TRUE)  # siesv (SV1-05)
 
 .ALCANCE <- local({
   a <- commandArgs(trailingOnly = TRUE)
@@ -93,7 +93,7 @@ source("src/adquisicion/lib_adquisicion.R")  # calcular_sha256_norm, leer_manifi
 manifiesto <- leer_manifiesto()
 
 # Vintage vigente por publicacion = ultima fila (el manifiesto es append-only). Misma
-# convencion que registrar_descarga() paso 3 y src/validacion/verificar_fuente_celda.R.
+# convencion que registrar_descarga() paso 3 y R/verificar_fuente_celda.R.
 vigentes <- do.call(rbind, lapply(unique(manifiesto$publicacion_id), function(pid) {
   filas <- manifiesto[manifiesto$publicacion_id == pid, ]
   filas[nrow(filas), ]
@@ -129,7 +129,7 @@ if (.SOLO_PLAN) {
 # Los scripts por fuente se cargan solo si hacen falta, y despues del modo `plan`: cargar
 # bcr.R arrastra bcr_captura.R, que exige chromote, y no tiene por que estar instalado en una
 # maquina que solo quiere verificar las API o revisar la cobertura.
-if (any(trabajo$mecanismo == "bcr")) source("src/adquisicion/bcr.R")
+# (SIE-sv, Fase 1: bcr.R ya esta en siesv, cargado arriba; chromote no abre el navegador hasta que se usa.)
 
 # --- Verificacion ----------------------------------------------------------------------
 resultados <- data.frame(publicacion_id = character(), fuente = character(),

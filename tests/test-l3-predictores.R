@@ -1,10 +1,9 @@
 # tests/test-l3-predictores.R
 #
-# Ejercita src/transformacion/l3_predictores_reglas.R con datos sinteticos, sin tocar disco.
+# Ejercita R/l3_predictores_reglas.R con datos sinteticos, sin tocar disco.
 # Mismo patron que tests/test-l3-pib-objetivo.R.
 
 library(testthat)
-source(here::here("src", "transformacion", "l3_predictores_reglas.R"))
 
 .mensual_sintetico <- function(periodos, valores) {
   data.frame(periodo = periodos, valor = valores, stringsAsFactors = FALSE)

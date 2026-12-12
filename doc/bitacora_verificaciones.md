@@ -605,3 +605,13 @@ consistentes. **B1 queda cerrado**: los 12 archivos de L0 del lote del 2026-08-2
   `verificar_l0_fisico.R`)** → **105 PASS / 0 FAIL / 0 NO_VERIFICABLE / 0 FUERA_DE_ALCANCE** (de 105), código de
   salida 0.
 - Notas: corrida del agente por SSH, sin *sandbox*. Su resultado se usa en el bloque B de `doc/checklist_sv_fase1.md`.
+
+## 2026-12-12 — `siesv` como paquete (Fase 1 de SIE-sv, bloque D); rama `nucleo-sv-f1`, commit `1c4f8d4`
+
+- **Cambio en el verificador:** `src/validacion/verificar_fuente_celda.R` pasa a `R/verificar_fuente_celda.R`. Su cuerpo
+  es ahora la función `paso_verificar_fuente_celda()`, que `make trace` corre con `scripts/paso.R` (fichas SV1-02 y
+  SV1-03). Su copia de `ruta_manifiesto` se quitó: usa la de `R/lib_adquisicion.R`, que es idéntica. La lógica no cambia.
+- **Catálogo:** `03_series.csv` sin cambios (105 filas).
+- **Corrida (`make trace`), PC de Harold (`malo`, R 4.6.1, `make` de Rtools), L0 completa (53/53 en
+  `verificar_l0_fisico.R`)** → **105 PASS / 0 FAIL / 0 NO_VERIFICABLE / 0 FUERA_DE_ALCANCE** (de 105), código de salida 0.
+- Notas: corrida del agente por SSH, sin *sandbox*. Su resultado se usa en el bloque D de `doc/checklist_sv_fase1.md`.

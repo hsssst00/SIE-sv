@@ -16,13 +16,11 @@ renv::init(bare = TRUE)
 # Paquetes fijados en ADR-009 — no añadir aquí sin registrar el ADR correspondiente.
 paquetes <- c(
   "pointblank",   # validación de esquema (ADR-005)
-  "duckdb",       # almacén consolidado derivado (ADR-005)
   "seasonal",     # ajuste estacional X-13ARIMA-SEATS (ADR-001, ADR-004)
   "jsonlite",     # lectura de datapackage.json
   "here",         # rutas relativas al proyecto
   "testthat",     # pruebas
   # --- Fase 2, agregados despues de ADR-009 conforme fueron haciendo falta -------------
-  "xml2",         # declarado en ADR-009; hoy ningun script lo usa (auditoria de la Fase 0 de SIE-sv, M5)
   "chromote",     # navegador headless para el portal del BCR — ADR-009 2026-08-20
   # Agregados el 2026-08-28 (hallazgo M1 de la auditoria de Fase 2): los tres se usan en
   # codigo commiteado y ninguno estaba declarado. digest venia funcionando como dependencia
@@ -36,8 +34,11 @@ paquetes <- c(
   # que M1/el bloque anterior -- se usaban en codigo commiteado (validate_catalogs.R,
   # ut_demanda_serie.R, calendario_bcr_extraer.R) sin estar declarados aqui ni en DESCRIPTION,
   # aunque ya estaban en renv.lock como dependencia transitiva.
-  "dplyr",        # hoy ningun script lo usa: su ultimo usuario, ut_demanda_serie.R, salio con UT (2026-12-11)
-  "stringr"       # calendario_bcr_extraer.R
+  "stringr",      # calendario_bcr_extraer.R
+  "pkgload"       # carga siesv desde el repositorio: Makefile, scripts/ y pruebas (SV1-05). Ya llegaba por testthat.
+  # SIE-sv, Fase 1 (2026-12-12, SV1-07): salen duckdb (ADR-005), xml2 (ADR-009) y dplyr, que ningun codigo usa;
+  # dplyr y xml2 siguen en renv.lock como dependencias de pointblank y gt, y duckdb sale tambien del lock
+  # (decision de Harold del 2026-12-12; notas en ADR-005 y ADR-009).
   # SIE-sv, Fase 1 (2026-12-11): polite salio con UT (su unico usuario era verificar_robots_ut.R; nota
   # en ADR-009).
   # SIE-sv: fabletools y MCS salieron con el codigo de pronosticos (2026-11-22, ADR-011), y yaml el 2026-11-25

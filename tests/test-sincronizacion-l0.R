@@ -1,10 +1,9 @@
 # tests/test-sincronizacion-l0.R
 #
-# Pruebas de la sincronizacion entre data/L0_raw/ y el almacen de L0 (src/adquisicion/sincronizacion_l0_lib.R;
+# Pruebas de la sincronizacion entre data/L0_raw/ y el almacen de L0 (R/sincronizacion_l0_lib.R;
 # F7-14). El plan se prueba sin git; el flujo completo, con un almacen y su remoto falsos en tempdir().
 
 library(testthat)
-source(here::here("src", "adquisicion", "sincronizacion_l0_lib.R"))
 
 .man <- data.frame(archivo = c("a.csv", "b.csv", "c.csv"), vintage_id = c("A.v1", "B.v1", "C.v1"),
                    sha256 = c("ha", "hb", "hc"), stringsAsFactors = FALSE)

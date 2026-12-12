@@ -1,10 +1,9 @@
 # tests/test-l3-pib-objetivo.R
 #
-# Ejercita src/transformacion/l3_pib_objetivo_reglas.R con datos sinteticos,
+# Ejercita R/l3_pib_objetivo_reglas.R con datos sinteticos,
 # sin tocar disco. Mismo patron que tests/test-validar-l2-pib.R.
 
 library(testthat)
-source(here::here("src", "transformacion", "l3_pib_objetivo_reglas.R"))
 
 .serie_sintetica <- function(id, periodos, valores) {
   data.frame(serie_id = id, periodo = periodos, valor = valores, stringsAsFactors = FALSE)

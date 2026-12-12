@@ -78,21 +78,61 @@ detiene en `validar_conjunto()`; un conjunto derivado sin UT (11 *vintages* de 1
   Al 2026-12-11 sigue abierto.
 
 ## D. Traslado del código a `siesv` (SV0-01)
-- [ ] Fichas SV1-xx sobre la forma del paquete: nombre en `DESCRIPTION` y en el `.Rproj`, estructura de `R/`, cómo
+- [x] Fichas SV1-xx sobre la forma del paquete: nombre en `DESCRIPTION` y en el `.Rproj`, estructura de `R/`, cómo
   llama el `Makefile` al paquete, dónde viven las pruebas, qué pasa con las guardas actuales y efecto en `renv.lock`.
-  Las decide Harold. Borrador del agente: `doc/metodologia/fichas_sv1.md` (SV1-01 a SV1-09, 2026-12-12).
-- [ ] Delegación del bloque D registrada en `CLAUDE.md`, con los códigos de las fichas, antes de usarla.
-- [ ] Se mueven (no se copian) desde `src/` la captura, la curación L1→L3 y la validación.
-- [ ] Heredado de la Fase 0 (checklist, bloque B): limpiar en `conjunto_lib.R` la etapa de escenario
+  Las decide Harold. Borrador del agente: `doc/metodologia/fichas_sv1.md` (SV1-01 a SV1-09, 2026-12-12). Harold
+  aceptó todas las recomendaciones el 2026-12-12, con la corrección de `duckdb` (`decisiones_sv_fase1.md`).
+- [x] Delegación del bloque D registrada en `CLAUDE.md`, con los códigos de las fichas, antes de usarla.
+- [x] Se mueven (no se copian) desde `src/` la captura, la curación L1→L3 y la validación.
+- [x] Heredado de la Fase 0 (checklist, bloque B): limpiar en `conjunto_lib.R` la etapa de escenario
   (`publicaciones_de_escenario()` y `etapa_escenario_activa()`).
-- [ ] Heredado de la Fase 0 (checklist, bloque B): `Package: SIEElSalvador`, `SIE-el-salvador.Rproj` y la cabecera
+- [x] Heredado de la Fase 0 (checklist, bloque B): `Package: SIEElSalvador`, `SIE-el-salvador.Rproj` y la cabecera
   «FACTSHEET SIE El Salvador» de `make audit` pasan a `siesv`.
-- [ ] `make master` con el conjunto del bloque C da los mismos 17 «sha256 sin CR».
+- [x] `make master` con el conjunto del bloque C da los mismos 17 «sha256 sin CR».
 
 **Nota (2026-12-11, restos de la salida de UT).** Dos cosas quedaron fuera del bloque B y se preguntan aquí: `dplyr`
 sigue en `DESCRIPTION` y en `bootstrap_renv.R` aunque ningún script lo usa (su último usuario, `ut_demanda_serie.R`,
 salió con UT), y `.github/workflows/ci.yml` sigue instalando `libgit2-dev`, que se agregó por `gert`, que salió con
 `polite` (nota del 2026-12-11 en ADR-009).
+Resueltos por SV1-07 y SV1-09: `dplyr` sale de `DESCRIPTION` y `libgit2-dev` sale de `ci.yml`.
+
+**Detalles de ejecución (2026-12-12; delegados al agente; se pueden reabrir).**
+- Las 16 funciones de paso llevan el prefijo `paso_` (`paso_extraer_bcr_ipp()`…). Dos nombres de archivo chocaban con
+  funciones existentes (`validar_conjunto()` y `validar_integridad_catalogos()`), y el prefijo vale para todas.
+- `scripts/paso.R <paso>` carga el paquete y corre el paso; el `Makefile` y el CI lo llaman. Los `scripts/` cargan el
+  paquete con `pkgload::load_all()` si no está cargado.
+- Lo que los extractores repetían está en `R/extraccion_lib.R` (`col_to_idx()`, `MESES_ABREV` y las tres variantes de
+  lectura); la nota de la ONEC sobre la fila de años completa pasó a ese archivo. `PUBLICACIONES_PIB` y `TRIM_ROMANO`
+  quedan en `R/extraer_bcr_pib.R`; `ruta_manifiesto` y la única `leer_manifiesto()`, en `R/lib_adquisicion.R`.
+- `src/adquisicion/README.md` pasó a `doc/adquisicion.md`, con una nota al principio.
+- `catalogos/04_transformaciones.csv`: en las 10 filas, `script_path` pasa de `src/transformacion/…` a `R/…`, porque
+  `paso_l3_predictores()` filtra por ese valor. No cambia nada más del catálogo.
+- `capturar_d3()` busca las funciones de `bcr.R` en el paquete (`topenv()`) en vez de cargarlas con `source()`. El
+  plan del día (`.estado_d3`) ya no sobrevive a recargar el paquete; antes sobrevivía a volver a cargar el archivo.
+- Pruebas: `tests/helper-siesv.R` carga el paquete; `test-fin-lectura.R` comprueba el fin de lectura en las tres
+  variantes de `extraccion_lib.R` y que cada extractor use una; nuevo `tests/test-paquete.R` (cada paso del `Makefile`
+  existe; `R/` sin `source()` ni `library()`).
+- `make audit` imprime «FACTSHEET SIE-sv (siesv)». `LICENSE.md` lleva el texto MIT completo y `LICENSE`, las dos
+  líneas de R.
+
+**Evidencia (2026-12-12, PC de Harold `malo`, R 4.6.1, por SSH y sin *sandbox*; rama `nucleo-sv-f1` en `1c4f8d4`).**
+- `pkgload::load_all()`: carga sin avisos; 16 funciones `paso_*()`. `codetools::findGlobals()` sobre todas las
+  funciones del paquete: la única variable sin resolver era `TRIM_ROMANO`, que había quedado dentro de
+  `paso_extraer_bcr_pib()` y se corrigió. Quedan sin resolver solo nombres de columna que `pointblank` evalúa por su
+  cuenta.
+- `make master CONJUNTO=doc/referencia/conjunto_fase1.csv SALIDA=data/conjuntos/nucleo_fase1`, con el `make` de Rtools
+  y el `Makefile` real, termina con código 0. **Los 17 CSV tienen el mismo «sha256 sin CR»** (y el mismo sha256 de bytes
+  y las mismas filas) **que `doc/evidencia_referencia_sv_fase1.md`**: se cumple el criterio de la Fase 1.
+- `armar_conjunto.R` sobre esa L3 reproduce byte a byte `doc/referencia/conjunto_fase1.csv`.
+- `testthat`: 451 PASS / 0 FAIL / 1 SKIP (locale) / 0 ERROR. `make validate`, `make audit`, `make raw-fisico` (53/53)
+  y `make raw-calendario`, con código 0. `make trace`: 105 PASS / 0 FAIL (entrada del 2026-12-12 en
+  `doc/bitacora_verificaciones.md`).
+- `renv::snapshot()`: sale solo `duckdb` (103 → 102), sin altas ni cambios de versión. `renv::status()`: «No issues
+  found».
+
+**Pregunta abierta (2026-12-12).** Una guarda de CI con `codetools::findGlobals()` habría detectado lo de
+`TRIM_ROMANO` sin correr el pipeline, pero `codetools` no está en `renv.lock`, y agregarlo es un cambio de dependencias
+que las fichas no cubren. Se pregunta.
 
 ## E. Cierre
 - [ ] Registro de cierre en el índice de ADR, con su fecha, y `CITATION.cff` con la versión y la fecha del cierre.

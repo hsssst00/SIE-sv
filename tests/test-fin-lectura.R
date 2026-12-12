@@ -1,12 +1,11 @@
 # tests/test-fin-lectura.R
 #
-# Pruebas sinteticas del fin de lectura por vintage (src/transformacion/fin_lectura_lib.R; F6-19 de
+# Pruebas sinteticas del fin de lectura por vintage (R/fin_lectura_lib.R; F6-19 de
 # decisiones_fase6.md). No se lee data/: las hojas son data.frames armados aca, con la misma forma
 # que devuelve read_excel(col_names = FALSE) (fila de anios, fila de periodos, fila de dato).
 
 library(testthat)
 
-source(here::here("src", "transformacion", "fin_lectura_lib.R"))
 
 ROMANOS <- c(I = 1L, II = 2L, III = 3L, IV = 4L)
 MESES <- c(Ene = 1L, Feb = 2L, Mar = 3L, Abr = 4L, May = 5L, Jun = 6L,
@@ -84,9 +83,21 @@ test_that("los extractores de .xlsx con col_fin usan el fin de lectura de F6-19"
   extractores <- c("extraer_bcr_pib.R", "extraer_bcr_ivae.R", "extraer_bcr_remesas.R",
                    "extraer_onec_ipc.R", "extraer_bcr_ipp.R", "extraer_bcr_balanza_comercial.R",
                    "extraer_bcr_itcer.R", "extraer_bcr_indices_precios_comercio_exterior.R")
+  # SIE-sv, Fase 1 (2026-12-12, SV1-04): las tres variantes de lectura viven en extraccion_lib.R; cada
+  # extractor llama a una y le pasa el periodo maximo del archivo. La guarda es la misma, repartida.
+  lib <- readLines(here::here("R", "extraccion_lib.R"), warn = FALSE, encoding = "UTF-8")
+  variantes <- c("extraer_serie_mensual", "extraer_serie_mensual_anio_completo", "extraer_serie_pib")
+  for (v in variantes) {
+    ini <- grep(paste0("^", v, " <- function"), lib)
+    expect_length(ini, 1L)
+    fin <- ini + which(lib[(ini + 1):length(lib)] == "}")[1]
+    cuerpo <- lib[ini:fin]
+    expect_true(any(grepl("columna_fin_lectura(", cuerpo, fixed = TRUE)), info = v)
+    expect_false(any(grepl("col_to_idx(col_fin)", cuerpo, fixed = TRUE)), info = v)
+  }
   for (f in extractores) {
-    src <- readLines(here::here("src", "transformacion", f), warn = FALSE, encoding = "UTF-8")
-    expect_true(any(grepl("columna_fin_lectura(", src, fixed = TRUE)), info = f)
+    src <- readLines(here::here("R", f), warn = FALSE, encoding = "UTF-8")
+    expect_true(any(grepl(paste0("(", paste(variantes, collapse = "|"), ")\\("), src)), info = f)
     expect_true(any(grepl("periodo_max_de_archivo(path, vintages)", src, fixed = TRUE)), info = f)
     expect_false(any(grepl("col_to_idx(col_fin)", src, fixed = TRUE)), info = f)
   }

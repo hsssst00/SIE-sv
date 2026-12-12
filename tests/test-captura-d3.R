@@ -1,12 +1,10 @@
 # tests/test-captura-d3.R
 #
-# Pruebas de la logica pura de la captura fuera de ventana asistida (src/adquisicion/captura_d3_lib.R;
+# Pruebas de la logica pura de la captura fuera de ventana asistida (R/captura_d3_lib.R;
 # ADR-007 D3, ficha F7-13). Calendario y vintages sinteticos; sin red ni navegador.
 
 library(testthat)
 
-source(here::here("src", "adquisicion", "verificacion_rapida.R"))
-source(here::here("src", "adquisicion", "captura_d3_lib.R"))
 
 .leer <- function(ruta) paste(readLines(ruta, encoding = "UTF-8", warn = FALSE), collapse = "\n")
 
@@ -33,7 +31,7 @@ test_that("FUNCION_DESCARGA_D3 cubre toda publicacion vista-serie del manifiesto
   expect_gt(length(vista), 0L)
   expect_setequal(names(FUNCION_DESCARGA_D3), vista)
 
-  fuentes <- list.files(here::here("src", "adquisicion"), pattern = "\\.R$", full.names = TRUE)
+  fuentes <- list.files(here::here("R"), pattern = "\\.R$", full.names = TRUE)
   definidas <- unlist(lapply(fuentes, function(f) {
     m <- regmatches(.leer(f), gregexpr("(?m)^(descargar_\\w+)\\s*<-\\s*function", .leer(f), perl = TRUE))[[1]]
     sub("\\s*<-.*$", "", m, perl = TRUE)
@@ -109,7 +107,7 @@ test_that("saltos y nota del backlog: vintages intermedios y estado de cada publ
 })
 
 test_that("captura_d3.R no carga verificar_l0_fisico.R con source() ni pregunta con readline()", {
-  txt <- .leer(here::here("src", "adquisicion", "captura_d3.R"))
+  txt <- .leer(here::here("R", "captura_d3.R"))
   expect_false(grepl('source("scripts/verificar_l0_fisico.R"', txt, fixed = TRUE))   # termina con quit()
   expect_true(grepl("system2(", txt, fixed = TRUE))
   expect_false(grepl("readline(", txt, fixed = TRUE))   # se colgaba tras un fallo del navegador (ensayo)

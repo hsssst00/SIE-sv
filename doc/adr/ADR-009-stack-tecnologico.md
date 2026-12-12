@@ -334,3 +334,12 @@ campos descriptivos, eran 27 en `7cbca83` y 26 en `69912f9`: los 26 que complet�
 125 a 103 paquetes, sin altas ni cambios de versión. Lo que dice la nota del bloque B2 sobre `httr2` deja de valer.
 Quedan dos restos que este cambio no toca: `dplyr` sigue declarado aunque ningún script lo usa (su último usuario,
 `ut_demanda_serie.R`, salió con UT), y `ci.yml` sigue instalando `libgit2-dev`, que se agregó por `gert`.
+
+**El paquete `siesv` (2026-12-12, Fase 1 de SIE-sv, fichas SV1-01 a SV1-09).** El código de `src/` pasó a `R/` del
+paquete `siesv` (`DESCRIPTION` con `Package: siesv`, `NAMESPACE` escrito a mano). El pipeline, `scripts/` y las pruebas
+lo cargan con `pkgload::load_all()`, que ya estaba en `renv.lock` por `testthat`; ahora se declara en `Suggests` y en
+`bootstrap_renv.R`. Cambios en los paquetes declarados (SV1-07): salen `xml2` (incorporado por este ADR; sigue en
+`renv.lock` como dependencia de `gt`), `dplyr` (sigue en el lock por `pointblank` y otros) y `duckdb` (sale también del
+lock; nota en ADR-005), y `testthat` pasa de `Imports` a `Suggests`. `renv.lock` pasa de 103 a 102 paquetes: sale solo
+`duckdb`, sin altas ni cambios de versión. Los dos restos de la nota anterior quedan resueltos: `dplyr` sale de
+`DESCRIPTION` y `libgit2-dev` sale de `ci.yml` (SV1-09).

@@ -1,18 +1,28 @@
-Package: SIEElSalvador
+Package: siesv
 Type: Package
-Version: 0.0.0.9000
+Title: Servicio de Estadísticas Macroeconómicas de El Salvador
+Version: 0.1.0.9000
+Authors@R:
+    person("Harold", "Montano", email = "lm23027@ues.edu.sv", role = c("aut", "cre"))
+Description: Captura las publicaciones de estadísticas macroeconómicas de El
+    Salvador que no se consiguen por una API, las normaliza, las valida y
+    construye series maestras, con versiones de publicación (vintages),
+    manifiesto con sha256 y trazabilidad de cada valor hasta la celda de origen.
+    Reconstruye las series en la máquina del usuario: no redistribuye los
+    archivos de las fuentes ni las series derivadas.
+License: MIT + file LICENSE
+Encoding: UTF-8
 Depends:
     R (>= 4.4)
 Imports:
     pointblank,
-    duckdb,
     seasonal,
-    xml2,
     chromote,
     jsonlite,
     digest,
     readxl,
     here,
-    testthat,
-    dplyr,
     stringr
+Suggests:
+    testthat,
+    pkgload

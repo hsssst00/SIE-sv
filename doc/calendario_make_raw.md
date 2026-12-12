@@ -34,7 +34,7 @@ Antes de la pasada completa, `make raw-rapido` mira solo el portal del BCR, en d
 solo para `TOCA` y `SIN_CALENDARIO`, sin renderizar tablas. **No ve revisiones de valores de
 períodos viejos** (p. ej. una revisión del PIB-T con el mismo último trimestre): eso solo lo
 detecta `make raw` completo, que sigue siendo lo que cierra cada ventana. Una pasada por ventana
-(regla 9). Lógica en `src/adquisicion/verificacion_rapida.R`.
+(regla 9). Lógica en `R/verificacion_rapida.R`.
 
 ## Próximas ventanas
 
