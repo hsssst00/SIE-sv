@@ -81,3 +81,13 @@ Harold vio el borrador `doc/metodologia/fichas_sv1.md` (PR #18) y aceptó todas 
 `dplyr` (lo traen `pointblank` y otros) y para `xml2` (lo trae `gt`), pero no para `duckdb`, que ningún otro paquete
 requiere: `renv::snapshot()` lo saca del lock. Harold decidió, el mismo día, que **`duckdb` sale también de `renv.lock`**,
 con nota en ADR-005.
+
+## Cierre y guarda de `codetools` (Harold, 2026-12-12, en el chat)
+
+1. **Cierre.** Con los bloques A a D hechos, el agente prepara el registro de cierre y crea el tag **`v0.2.0-fase1`**
+   cuando el CI de ese commit quede en verde. `CITATION.cff` y la `Version` de `DESCRIPTION` pasan a 0.2.0 (SV1-01). La
+   revisión independiente va después, como en la Fase 0.
+2. **PR #117 de `SIE-el-salvador`.** Sigue abierto. Su importación entra al cierre como pendiente declarado, sin
+   bloquearlo: el criterio de la Fase 1 no depende de ella.
+3. **`codetools`.** Entra en `Suggests`, en `bootstrap_renv.R` y en `renv.lock`, con una guarda en `tests/` que comprueba
+   que toda variable libre de las funciones del paquete se resuelve (es lo que habría detectado `TRIM_ROMANO`).

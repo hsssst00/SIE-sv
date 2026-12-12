@@ -35,7 +35,8 @@ paquetes <- c(
   # ut_demanda_serie.R, calendario_bcr_extraer.R) sin estar declarados aqui ni en DESCRIPTION,
   # aunque ya estaban en renv.lock como dependencia transitiva.
   "stringr",      # calendario_bcr_extraer.R
-  "pkgload"       # carga siesv desde el repositorio: Makefile, scripts/ y pruebas (SV1-05). Ya llegaba por testthat.
+  "pkgload",      # carga siesv desde el repositorio: Makefile, scripts/ y pruebas (SV1-05). Ya llegaba por testthat.
+  "codetools"     # guarda de variables libres en tests/test-paquete.R (decision de Harold del 2026-12-12)
   # SIE-sv, Fase 1 (2026-12-12, SV1-07): salen duckdb (ADR-005), xml2 (ADR-009) y dplyr, que ningun codigo usa;
   # dplyr y xml2 siguen en renv.lock como dependencias de pointblank y gt, y duckdb sale tambien del lock
   # (decision de Harold del 2026-12-12; notas en ADR-005 y ADR-009).
