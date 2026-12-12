@@ -11,12 +11,13 @@ sistema de proyección del PIB trimestral y conserva sus modelos, su DOI y sus t
 ## Estado
 
 **Fase 0 de SIE-sv cerrada el 2026-11-22** (separación; tag `v0.1.0-fase0`). **Fase 1 de SIE-sv (núcleo `siesv`)
-abierta el 2026-12-11.** Senda en [`doc/senda_sie_sv.md`](doc/senda_sie_sv.md). Decisiones y tablero de la Fase 0 en
+cerrada el 2026-12-12** (tag `v0.2.0-fase1`). La Fase 2 (cliente) todavía no se abre. Senda en [`doc/senda_sie_sv.md`](doc/senda_sie_sv.md). Decisiones y tablero de la Fase 0 en
 [`doc/metodologia/decisiones_sv_fase0.md`](doc/metodologia/decisiones_sv_fase0.md) y
 [`doc/checklist_sv_fase0.md`](doc/checklist_sv_fase0.md); los de la Fase 1, en
 [`doc/metodologia/decisiones_sv_fase1.md`](doc/metodologia/decisiones_sv_fase1.md) y
-[`doc/checklist_sv_fase1.md`](doc/checklist_sv_fase1.md). El paquete `siesv` todavía no existe: se construye en la Fase
-1 (núcleo) y la Fase 2 (cliente).
+[`doc/checklist_sv_fase1.md`](doc/checklist_sv_fase1.md). El núcleo del paquete `siesv` existe desde la
+Fase 1: la captura, la curación y la validación viven en `R/`, y el pipeline lo carga sin instalarlo. La API del cliente
+es de la Fase 2.
 
 ## Qué contiene
 
@@ -37,7 +38,7 @@ de la Unidad de Transacciones (UT) salió el 2026-12-11: no se puede capturar de
 exportaciones FOB, índice de precios de importación (IPM), índice de precios al productor (IPP), tipo de cambio real
 (ITCER), en versión mensual y trimestral. (La demanda eléctrica de la UT salió el 2026-12-11; nota en SV0-02.)
 
-## Uso (hasta que exista `siesv`)
+## Uso (hasta que exista el cliente de `siesv`)
 
 En la consola de R, con el proyecto abierto:
 
@@ -46,7 +47,7 @@ En la consola de R, con el proyecto abierto:
 renv::restore()                     # paquetes fijados en renv.lock
 system("make materializar-l0")      # L0 desde el almacén privado hsssst00/SIE-sv-L0 (SIE_L0_STORE en .Renviron)
 system("make master")               # L0 -> L1 -> L2 -> L3
-testthat::test_dir("tests")         # pruebas
+testthat::test_dir("tests")         # pruebas (cargan siesv con pkgload::load_all())
 ```
 
 `.Renviron.example` es la plantilla de configuración. Sin acceso al almacén privado de L0 no se puede reconstruir L3:

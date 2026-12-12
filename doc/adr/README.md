@@ -147,3 +147,57 @@ del bloque D desde la L0 privada (19/19 «sha256 sin CR»). I1 se resolvió con 
 (PR #13, `0f7e530`); M1–M5, en `b6585cb`. Decisiones de Harold (2026-12-08): el nombre del archivo; un solo tag `v0.1.1-fase0`
 al final de la remediación de las dos revisiones; `condiciones_uso` del BCR según ADR-008 (M3); adopción del detalle de
 B1 (M4). Resolución por hallazgo: ver la nota de remediación al final del propio informe.
+
+## Cierre de Fase 1 de SIE-sv (2026-12-12)
+
+**Criterio de cierre de la Fase 1 de SIE-sv (`doc/senda_sie_sv.md`): SATISFECHO.** «La captura, la curación (L1→L3) y
+la validación viven en `R/` del paquete. El pipeline del repositorio llama al paquete, sin copias de la lógica (SV0-01).
+`make master` sigue dando los mismos sha256 que al cierre de la Fase 0.»
+
+**Lectura del criterio** (Harold, 2026-12-11; nota fechada en la senda y `doc/metodologia/decisiones_sv_fase1.md`,
+«Apertura», puntos 2 y 3). Con la salida de UT, «los mismos sha256» quiere decir que los 17 CSV que quedan, construidos
+desde un conjunto declarado de *vintages* sin UT (`doc/referencia/conjunto_fase1.csv`), tienen el mismo «sha256 sin
+CR» que en la tabla de `doc/evidencia_verificacion_sv_fase0.md`.
+
+**Evidencia.**
+
+- **El código vive en `R/` del paquete** (bloque D, PR #19, `b82b60b`). `src/` ya no existe: sus 34 archivos pasaron a
+  `R/` con `git mv`, en un commit propio. `DESCRIPTION` dice `Package: siesv`. Los 16 scripts de entrada son funciones
+  `paso_*()`.
+- **El pipeline llama al paquete.** Cada paso de `make master`, `make validate` y `make trace` es
+  `Rscript scripts/paso.R paso_*`, que carga `siesv` con `pkgload::load_all()`. `scripts/`, el CI y las pruebas
+  también cargan el paquete; ninguno hace `source()` de código del paquete.
+- **Sin copias de la lógica.** Lo que los extractores repetían quedó una sola vez (`R/extraccion_lib.R`), y
+  `leer_manifiesto()`, `PUBLICACIONES_PIB` y `ruta_manifiesto` tienen una sola definición (SV1-04).
+  `tests/test-paquete.R` vigila que cada paso del `Makefile` exista, que `R/` no tenga `source()` ni `library()` y que
+  toda variable libre se resuelva (PR #20, `5fa7da1`).
+- **sha256.** `make master CONJUNTO=doc/referencia/conjunto_fase1.csv`, con el `Makefile` real y el paquete (PC de
+  Harold, R 4.6.1, sobre `1c4f8d4`): **17/17 CSV con el mismo «sha256 sin CR»**, y también el mismo sha256 de bytes y
+  las mismas filas, que `doc/evidencia_referencia_sv_fase1.md` (bloque C, PR #17, `e0016e9`). Esa tabla es, fila por
+  fila, la de la Fase 0 sin los dos CSV de UT. Detalle en el checklist, bloque D.
+- **Salida de UT** (bloque B, PR #16, `1d01d77`): enmienda de ADR-012, notas en ADR-007 a ADR-010, en SV0-02 y en la
+  senda.
+- **Decisiones:** `doc/metodologia/decisiones_sv_fase1.md` (apertura, salida de UT, referencia, fichas SV1-01 a SV1-09,
+  cierre) y las fichas en `doc/metodologia/fichas_sv1.md`. Los detalles de ejecución de los bloques A, B y D están
+  rotulados «delegado(s) al agente; se puede(n) reabrir» en `doc/checklist_sv_fase1.md`.
+- **CI:** run [#49034760278](https://github.com/hsssst00/SIE-sv/actions/runs/49034760278) en verde sobre `5fa7da1`, el
+  último commit de `main` antes de este registro (en Linux, `testthat` da 454 PASS y 0 FAIL en el PR #20).
+
+**Lo que queda abierto y NO bloquea este cierre** (declarado, no silenciado):
+
+- **PR #117 de `SIE-el-salvador`:** sigue abierto. Su importación, la última casilla del bloque C, queda pendiente
+  (decisión de Harold del 2026-12-12). La referencia no depende de la L3 vigente.
+- **Plataforma:** la comparación de los 17 CSV con el paquete se hizo en Windows. El CI de Linux corre las pruebas, pero
+  no `make master`, porque la L0 es privada. La revisión independiente de la Fase 0 del 2026-12-08 reprodujo en Linux
+  la L3 de la Fase 0, que contiene estos 17 CSV; con el código de la Fase 1 no se repitió en Linux.
+- **Reproducción por terceros:** la L0 es privada (ADR-008). La referencia publicada (SV0-06) es de la Fase 3.
+- **Paquete sin instalar ni `R CMD check`** (SV1-05 y SV1-09): se prueba instalado en la Fase 4. Las rutas siguen con
+  `here::here()` (SV1-06); la raíz explícita es de la Fase 2.
+- **Captura en la transición:** mientras `SIE-el-salvador` no cierre su Fase 7, se captura allá y SIE-sv importa.
+
+**Delegación.** La delegación de la Fase 1 (bloques A, B y D; `CLAUDE.md`, regla 4) termina con este cierre. Desde aquí
+la regla 4 rige sin excepciones.
+
+**Tag: `v0.2.0-fase1`** (nombre elegido por Harold, 2026-12-12), sobre el commit que contiene este registro, cuando su CI
+quede en verde. En el mismo commit, `CITATION.cff` pasa a la versión 0.2.0 con fecha 2026-12-12, y `DESCRIPTION` a
+`Version: 0.2.0`. La revisión independiente en `doc/auditorias/` queda a cargo de Harold.
