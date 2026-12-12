@@ -137,6 +137,8 @@ que las fichas no cubren. Se pregunta.
 `tests/test-paquete.R` (`decisiones_sv_fase1.md`, «Cierre y guarda de `codetools`»).
 
 ## E. Cierre
-- [ ] Registro de cierre en el índice de ADR, con su fecha, y `CITATION.cff` con la versión y la fecha del cierre.
+- [x] Registro de cierre en el índice de ADR, con su fecha, y `CITATION.cff` con la versión y la fecha del cierre
+  («Cierre de Fase 1 de SIE-sv (2026-12-12)»; `CITATION.cff` y `DESCRIPTION` en 0.2.0).
 - [ ] Revisión independiente depositada en `doc/auditorias/`.
-- [ ] Tag de cierre, con el nombre que elija Harold, sobre un commit con el CI en verde.
+- [ ] Tag de cierre, con el nombre que elija Harold, sobre un commit con el CI en verde. Harold eligió `v0.2.0-fase1`
+  (2026-12-12); se crea sobre el commit que contiene el registro de cierre, cuando su CI quede en verde.

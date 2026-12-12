@@ -1,7 +1,7 @@
 Package: siesv
 Type: Package
 Title: Servicio de Estadísticas Macroeconómicas de El Salvador
-Version: 0.1.0.9000
+Version: 0.2.0
 Authors@R:
     person("Harold", "Montano", email = "lm23027@ues.edu.sv", role = c("aut", "cre"))
 Description: Captura las publicaciones de estadísticas macroeconómicas de El
