@@ -50,7 +50,7 @@ de API.
 ## 2. Instalar el entorno
 
 1. **Terminal:** `git clone https://github.com/hsssst00/SIE-sv.git`. Abre en RStudio el archivo `.Rproj` de la raíz
-   (se llama `SIE-el-salvador.Rproj`, por el repositorio de origen). Todo lo que sigue se corre con ese proyecto
+   (se llama `siesv.Rproj`, como el paquete). Todo lo que sigue se corre con ese proyecto
    abierto.
 2. **Consola de R:** `renv::restore()`. Instala las versiones exactas de `renv.lock` y debe terminar sin `Error:`.
 3. **Consola de R:** `seasonal::checkX13()`. Debe decir que X-13 funciona.
@@ -137,10 +137,10 @@ le sirven (SV0-05).
    - `PASS`: la fuente sirve lo mismo que ya tienes. No hay nada que hacer.
    - `CAMBIO`: hay un vintage nuevo. Se captura en el paso 2.
    - `ERROR`: la fuente no respondió o respondió algo inesperado, y `make raw` se detiene. Ver la sección 10.
-2. Por cada `CAMBIO`, **Consola de R**: carga `src/adquisicion/bcr.R` y llama a la función de la publicación
+2. Por cada `CAMBIO`, **Consola de R**: carga el paquete `siesv` y llama a la función de la publicación
    (anexo D) con `fecha_publicacion` = `AAAA-MM-01` del mes en que la fuente la publicó. Ejemplo:
    ```r
-   source("src/adquisicion/bcr.R")
+   pkgload::load_all()
    descargar_bcr_pib_sa("2026-12-01")
    ```
    Cada función guarda el archivo en `data/L0_raw/` y agrega una fila a `data/L0_raw/manifiesto.csv` y a
@@ -165,7 +165,7 @@ condiciones: `make raw-rapido` la marca `NUEVO_PERIODO`; el calendario la anunci
 vintage de ese período. No las compruebas a mano: lo hace el código. **Consola de R:**
 
 ```r
-source("src/adquisicion/captura_d3.R")
+pkgload::load_all()                  # carga siesv (planear_d3(), capturar_d3() y nota_d3() están en R/captura_d3.R)
 planear_d3()                         # una pasada de raw-rapido; muestra qué cumple las condiciones hoy
 capturar_d3("BCR.PANORAMA_BANCO_CENTRAL")   # una sola publicación del plan de hoy
 nota_d3()                            # imprime la nota para doc/backlog_captura_vintages.md
@@ -212,7 +212,7 @@ Después de cada PR de captura fusionado en `SIE-el-salvador`:
 1. **Terminal:** `git pull` en tu copia de `SIE-el-salvador`, en la del almacén `SIE-el-salvador-L0` y en la de SIE-sv.
 2. **Consola de R** (en SIE-sv): primero el plan, que no escribe nada.
    ```r
-   source("src/adquisicion/importar_registro_lib.R")
+   pkgload::load_all()
    importar_registro_l0("D:/harold/Documents/SIE-el-salvador", ".", escribir = FALSE)
    ```
    Lista las filas nuevas que sirven a SIE-sv (`+`) y las ignoradas (`-`, publicaciones sin ficha en SIE-sv: las de FRED,
@@ -311,8 +311,8 @@ salida, duración y dudas. La bitácora no se edita después; las correcciones v
 
 ## Anexo D — Publicaciones del portal del BCR y su función de captura
 
-Todas están en `src/adquisicion/bcr.R` y reciben un solo argumento, `fecha_publicacion` (`"AAAA-MM-01"`). Es la tabla
-`FUNCION_DESCARGA_D3` de `src/adquisicion/captura_d3_lib.R`. El tramo retropolado del PIB
+Todas están en `R/bcr.R` y reciben un solo argumento, `fecha_publicacion` (`"AAAA-MM-01"`). Es la tabla
+`FUNCION_DESCARGA_D3` de `R/captura_d3_lib.R`. El tramo retropolado del PIB
 (`BCR.PIB_T.SERIE_RETROPOLADA_1990_2005`) es un archivo estático de captura manual y no está en esta tabla.
 
 | `publicacion_id` | Función |

@@ -24,7 +24,7 @@ abierta el 2026-12-11.** Senda en [`doc/senda_sie_sv.md`](doc/senda_sie_sv.md). 
 |---|---|---|
 | L0 | Archivos tal como los publicó la fuente, con sha256 y *vintage* (ADR-007) | `data/L0_raw/`. Solo se versiona `manifiesto.csv`; los archivos viven en un almacén privado. |
 | L1 | Series normalizadas en formato largo | `data/L1_staging/` (generada, no versionada) |
-| L2 | Validación que falla, no advierte | `src/validacion/` |
+| L2 | Validación que falla, no advierte | `R/` (paquete `siesv`) |
 | L3 | Series maestras | `data/L3_master/` (generada, no versionada) |
 
 Los catálogos (`catalogos/`, esquema Frictionless en `datapackage.json`) describen instituciones, publicaciones,
@@ -61,5 +61,5 @@ justamente eso es lo que va a resolver el cliente `siesv`, que descarga de las f
 
 ## Licencias
 
-Código bajo MIT (`LICENSE`). Documentación bajo CC-BY-4.0 (`LICENSE-docs`). Los archivos de las fuentes no se
+Código bajo MIT (`LICENSE.md`; `LICENSE` es la forma breve que pide R). Documentación bajo CC-BY-4.0 (`LICENSE-docs`). Los archivos de las fuentes no se
 redistribuyen: se publican su script de captura y su checksum (ADR-008).

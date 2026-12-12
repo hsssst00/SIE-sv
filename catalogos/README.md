@@ -63,23 +63,23 @@ Una fila por serie admitida al proyecto — la unidad atómica de dato (ej. `BCR
 - `fuente_celda`, `hoja`, `fila_dato`, `col_inicio`, `col_fin`, `fila_anios`, `fila_trimestres`:
   ubicación mecánica de la celda en el archivo de L0 (hoja de cálculo, fila de datos, rango de
   columnas, fila de años y fila de trimestres/meses) — lo que permite a un extractor de
-  `src/transformacion/` leer la celda sin volver a parsear `fuente_celda` en texto libre. Ver
+  `R/` leer la celda sin volver a parsear `fuente_celda` en texto libre. Ver
   cualquier `extraer_bcr_*.R` para el uso real de estos seis campos.
   **Nota (2026-10-20, F6-19).** `col_fin` (igual que `fin` y el rango que cita `fuente_celda`) es la columna final
   del vintage en que se registró la serie. Los extractores ya no leen hasta `col_fin`: leen cada vintage hasta la
-  columna cuyo encabezado es su `periodo_referencia_max` en `08_vintages.csv` (`src/transformacion/fin_lectura_lib.R`).
+  columna cuyo encabezado es su `periodo_referencia_max` en `08_vintages.csv` (`R/fin_lectura_lib.R`).
   Una captura nueva no cambia `03`.
   **`fila_dato` es el índice de fila según `readxl`, no la fila física de Excel.** Cuando una
   hoja tiene filas iniciales sin ninguna celda (`<row/>` vacía), `readxl` las omite y el resto
   queda corrido: hoy difieren en las 13 series `*.RETRO`, con desfase +1, porque las hojas
   T1/T2 de `BCR_pib_t_retropolado_1990_2005_2026-08-06.xlsx` tienen la fila 1 vacía. La
   explicación completa —y por qué el verificador lee con la misma librería que el extractor—
-  está en la cabecera de `src/validacion/verificar_fuente_celda.R`.
+  está en la cabecera de `R/verificar_fuente_celda.R`.
 
 FKs (`datapackage.json`): `publicacion_id` → `01_publicaciones`, `metodologia_id` →
 `02_metodologias`. Nota: estas dos FKs no son resolubles por un validador Frictionless genérico
 (`01_publicaciones/`/`02_metodologias/` son directorios de YAML, no un recurso tabular único) —
-`src/validacion/validar_integridad_catalogos.R` las cubre igual, corriendo en `make validate`
+`R/validar_integridad_catalogos.R` las cubre igual, corriendo en `make validate`
 junto a `validate_catalogs.R` (esquema de columnas). La única arista que ninguno de los dos
 cubre es la de `01_publicaciones/*.yaml` hacia sí mismo, que se queda en
 `tests/test-integridad-referencial.R` (ver su cabecera).
@@ -87,17 +87,17 @@ cubre es la de `01_publicaciones/*.yaml` hacia sí mismo, que se queda en
 ## `04_transformaciones.csv`
 
 Una fila por transformación L1→L3 — es la especificación ejecutable que
-`src/transformacion/l3_predictores.R` recorre y resuelve con `match.fun()` (no una bitácora
+`R/l3_predictores.R` recorre y resuelve con `match.fun()` (no una bitácora
 paralela al código; desde 2026-10-19 también `src/transformacion/l3_escenarios.R`, cada uno con las
 filas cuyo `script_path` es él, y en este segundo `series_insumo` lleva hasta 3 series: historia,
 crecimiento o nivel anual del WEO y desvío del escenario). `series_insumo` es una lista separada por comas de `serie_id` (1 o 2);
-`funcion` nombra una función de `src/transformacion/*_reglas.R` con la firma
+`funcion` nombra una función de `R/*_reglas.R` con la firma
 `fn(insumo(s), etiqueta)`. `reversible` documenta si `valor_producto` puede reconstruir
 `valor_insumo` exactamente (ver `notas` de cada fila para el porqué).
 
 **Nota de SIE-sv (2026-11-25, auditoría independiente de la Fase 0 de SIE-sv, hallazgo M4).** `l3_escenarios.R` y
 `extraer_escenarios.R` ya no existen (bloque B2). Las 11 filas que quedan tienen `script_path`
-`src/transformacion/l3_pib_objetivo.R` (T001 y T002) o `src/transformacion/l3_predictores.R` (T003 a T011).
+`R/l3_pib_objetivo.R` (T001 y T002) o `R/l3_predictores.R` (T003 a T011).
 
 ## `05_series_master.csv`
 

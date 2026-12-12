@@ -25,13 +25,12 @@ PUBLICACIONES_PIB <- c(
   "BCR.PIB_T.SERIE_RETROPOLADA_1990_2005"
 )
 
+# Trimestres en numeros romanos, como los rotula el BCR. Lo usa extraer_serie_pib() (extraccion_lib.R).
+TRIM_ROMANO <- c(I = 1L, II = 2L, III = 3L, IV = 4L)
+
 # SIE-sv, Fase 1 (2026-12-12, SV1-03): lo que era el cuerpo de este script es la funcion paso_extraer_bcr_pib().
 # El Makefile la llama con scripts/paso.R.
 paso_extraer_bcr_pib <- function() {
-  TRIM_ROMANO <- c(I = 1L, II = 2L, III = 3L, IV = 4L)
-
-
-
   series <- read.csv("catalogos/03_series.csv", stringsAsFactors = FALSE, na.strings = "")
   series <- series[series$publicacion_id %in% PUBLICACIONES_PIB, ]
 

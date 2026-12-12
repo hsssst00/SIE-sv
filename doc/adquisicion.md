@@ -1,5 +1,9 @@
 # `src/adquisicion/` — diseño de los scripts de captura de L0
 
+> **SIE-sv, Fase 1 (2026-12-12, SV1-02).** Este documento era `src/adquisicion/README.md`. El código de captura pasó a
+> `R/` del paquete `siesv`, con los mismos nombres de archivo. Las rutas `src/adquisicion/` que siguen son las de su
+> redacción.
+
 > **SIE-sv (2026-11-22, ADR-011, bloque B2).** `fred.R`, `fmi.R`, `bm.R` y `cbo.R` salieron junto con sus filas del
 > manifiesto. Las menciones a FMI, FRED, BM, CBO y `httr2` que siguen en este documento son históricas.
 >
@@ -95,7 +99,7 @@ Motivos de la decisión, en orden de peso:
 1. **La cadena de trazabilidad ya está construida sobre direccionamiento por celda.** Las 98
    filas de `catalogos/03_series.csv` declaran `fuente_celda` como hoja + fila + rango de
    columnas —`hoja T2, fila 24 ("PRODUCTO INTERNO BRUTO TRIMESTRAL"…), columnas…`— y
-   `src/validacion/verificar_fuente_celda.R` resuelve hoja→XML vía `workbook.xml.rels` y
+   `R/verificar_fuente_celda.R` resuelve hoja→XML vía `workbook.xml.rels` y
    concatena los runs de `sharedStrings`. Un CSV no tiene hojas ni letras de columna, y un libro
    de varias hojas exportado a CSV son varios archivos, lo que además rompería el mapeo
    uno-a-uno entre archivo de L0 y vintage. **Este es un argumento de costo de reversión, no de

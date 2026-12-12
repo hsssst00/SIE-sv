@@ -24,7 +24,7 @@ manifiesto/checksum de L0.
 | Archivo original | `calendario-anticipado.xlsx` |
 | Fecha de descarga | 2026-08-25 (confirmada por Harold) |
 | Cobertura del calendario | Agosto-Noviembre 2026 (4 meses; "lo que resta del año", declarado por el propio archivo) |
-| Extractor | `src/adquisicion/calendario_bcr_extraer.R` (parsea a `calendario_divulgacion_bcr.csv`, formato largo) |
+| Extractor | `R/calendario_bcr_extraer.R` (parsea a `calendario_divulgacion_bcr.csv`, formato largo) |
 
 **Semántica de las columnas del CSV.**
 
@@ -76,7 +76,7 @@ Las 6 variables restantes del cruce original (remesas familiares mensuales, deud
 Gobierno Central trimestral, índices de precios del comercio exterior trimestral,
 saldo bruto de la deuda externa total, posición de inversión internacional e IED:
 Flujo neto) ya cuentan con entrada en `01_publicaciones`, con `cobertura_temporal`
-confirmada por sondeo en vivo (`src/adquisicion/bcr_sondear_publicacion.R`,
+confirmada por sondeo en vivo (`R/bcr_sondear_publicacion.R`,
 2026-08-26). IED: Flujo neto quedó catalogada como dos publicaciones separadas —
 `BCR.IED_FLUJO_NETO_POR_SECTOR` y `BCR.IED_FLUJO_NETO_POR_PAIS` — porque ninguna de
 las dos páginas del portal con ese nombre es un agregado sin desagregar; decisión de

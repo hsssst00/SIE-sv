@@ -51,9 +51,9 @@ para cuáles de los heredados siguen vigentes.
    (`doc/metodologia/fichas_sv1.md`; decisiones en `doc/metodologia/decisiones_sv_fase1.md`). Desde este registro, la
    delegación cubre los detalles de ejecución del bloque D dentro de esas fichas. Lo que ellas no resuelven se pregunta.
 5. **El stack es R, cerrado (ADR-009).** No introduzcas Python u otro lenguaje salvo que exista un ADR posterior que lo autorice explícitamente.
-6. **Todo script de descarga (`src/adquisicion/`) debe fallar de forma visible, no silenciosa**, ante cambios de estructura de la fuente — conforme al principio de inmutabilidad de L0.
+6. **Todo script de descarga (la captura de `R/`, antes `src/adquisicion/`) debe fallar de forma visible, no silenciosa**, ante cambios de estructura de la fuente — conforme al principio de inmutabilidad de L0.
 7. **La validación falla, no advierte** (§3.5 de la senda metodológica heredada, `doc/historico/senda_metodologica.md`). Un catálogo que no cumple su esquema detiene el pipeline.
-8. **Toda corrida de `src/validacion/verificar_fuente_celda.R` se asienta en
+8. **Toda corrida de `R/verificar_fuente_celda.R` (`make trace`) se asienta en
    `doc/bitacora_verificaciones.md`**, en el mismo commit en que se usa su resultado. El
    verificador no corre en CI (los `.xlsx` están en `.gitignore`, ver ADR-008): esa bitácora es
    su única evidencia. Una entrada corresponde a una corrida real, nunca a la intención de
@@ -101,7 +101,9 @@ Ver `Makefile`. Objetivos: `setup`, `raw`, `raw-rapido`, `raw-calendario`, `raw-
 ## Stack (ADR-009)
 
 R vía `renv`. `renv.lock` está fijado y verificado en CI sobre `ubuntu-24.04`. `DESCRIPTION` es la fuente de los
-paquetes declarados; no se transcriben aquí. Los paquetes de modelos salieron en la Fase 0 de SIE-sv (notas en ADR-009).
+paquetes declarados; no se transcriben aquí. El código es el paquete `siesv` (`R/`, `NAMESPACE` a mano, sin exportar
+nada). El `Makefile`, `scripts/` y las pruebas lo cargan con `pkgload::load_all()`, sin instalarlo; cada paso de
+`make master` es una función `paso_*()` que corre `scripts/paso.R` (SV1-02 a SV1-08). Los paquetes de modelos salieron en la Fase 0 de SIE-sv (notas en ADR-009).
 `scripts/bootstrap_renv.R` documenta cómo se genera el lockfile.
 
 ## Orden de fases (no te lo saltes)
