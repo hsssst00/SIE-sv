@@ -17,12 +17,14 @@ decide Harold: ficha SV2-12. Reglas de la apertura en `doc/metodologia/decisione
   `doc/evidencia_referencia_sv_fase1.md`. CI del merge del PR #22 en verde (run 50543494117; el del tag, 50547189356).
 - [x] Este checklist, `doc/metodologia/decisiones_sv_fase2.md` y el estado «Fase 2 de SIE-sv abierta el 2026-12-19» en
   `README.md` y `CLAUDE.md`. Estructura de los dos archivos: delegado al agente; se puede reabrir.
-- [ ] PR de apertura fusionado con el CI en verde.
+- [x] PR de apertura fusionado con el CI en verde (#23, `97ee0ec`, 2026-12-19). En el PR: `test-adr-indice.R` 49 PASS,
+  `test-paquete.R` 4 PASS, total `[ FAIL 0 | WARN 0 | SKIP 0 | PASS 456 ]` (run 50549891933).
 
 ## B. Fichas SV2
 
 No se escribe código del cliente antes de que Harold decida las fichas.
-- [ ] Borrador del agente: `doc/metodologia/fichas_sv2.md`, en un PR aparte, con el formato de `fichas_sv1.md`.
+- [x] Borrador del agente: `doc/metodologia/fichas_sv2.md` (SV2-01 a SV2-12, 2026-12-19), en un PR aparte, con el
+  formato de `fichas_sv1.md`.
 - [ ] Harold decide las fichas. Las decisiones se registran en `doc/metodologia/decisiones_sv_fase2.md`; el borrador se
   conserva sin editar.
 - [ ] SV2-01 (lectura del criterio de cierre) la decide Harold y no entra en ninguna delegación.
@@ -63,4 +65,5 @@ tiene acceso, pide a Harold que corra la comprobación y la asienta con la máqu
 
 | PR | Toca `R/`, `scripts/`, `Makefile` o `catalogos/` | Comprobación 17/17 |
 |---|---|---|
-| Apertura | No | No aplica |
+| Apertura (#23) | No | No aplica |
+| Fichas SV2 | No | No aplica |
