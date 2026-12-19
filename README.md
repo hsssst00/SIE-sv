@@ -11,11 +11,13 @@ sistema de proyección del PIB trimestral y conserva sus modelos, su DOI y sus t
 ## Estado
 
 **Fase 0 de SIE-sv cerrada el 2026-11-22** (separación; tag `v0.1.0-fase0`). **Fase 1 de SIE-sv (núcleo `siesv`)
-cerrada el 2026-12-12** (tag `v0.2.0-fase1`). La Fase 2 (cliente) todavía no se abre. Senda en [`doc/senda_sie_sv.md`](doc/senda_sie_sv.md). Decisiones y tablero de la Fase 0 en
+cerrada el 2026-12-12** (tag `v0.2.0-fase1`). **Fase 2 de SIE-sv (cliente) abierta el 2026-12-19.** Senda en [`doc/senda_sie_sv.md`](doc/senda_sie_sv.md). Decisiones y tablero de la Fase 0 en
 [`doc/metodologia/decisiones_sv_fase0.md`](doc/metodologia/decisiones_sv_fase0.md) y
 [`doc/checklist_sv_fase0.md`](doc/checklist_sv_fase0.md); los de la Fase 1, en
 [`doc/metodologia/decisiones_sv_fase1.md`](doc/metodologia/decisiones_sv_fase1.md) y
-[`doc/checklist_sv_fase1.md`](doc/checklist_sv_fase1.md). El núcleo del paquete `siesv` existe desde la
+[`doc/checklist_sv_fase1.md`](doc/checklist_sv_fase1.md); los de la Fase 2, en
+[`doc/metodologia/decisiones_sv_fase2.md`](doc/metodologia/decisiones_sv_fase2.md) y
+[`doc/checklist_sv_fase2.md`](doc/checklist_sv_fase2.md). El núcleo del paquete `siesv` existe desde la
 Fase 1: la captura, la curación y la validación viven en `R/`, y el pipeline lo carga sin instalarlo. La API del cliente
 es de la Fase 2.
 

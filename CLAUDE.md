@@ -13,9 +13,10 @@ modelos y las proyecciones quedaron en `hsssst00/SIE-el-salvador`, del que este 
 ## Estado del proyecto
 
 Fase 0 de SIE-sv cerrada el 2026-11-22 (separación; tag `v0.1.0-fase0`). Fase 1 de SIE-sv (núcleo `siesv`)
-cerrada el 2026-12-12 (tag `v0.2.0-fase1`). La Fase 2 (cliente) todavía no se abre. Senda en `doc/senda_sie_sv.md`. Decisiones y tablero de la Fase 0 en
+cerrada el 2026-12-12 (tag `v0.2.0-fase1`). Fase 2 de SIE-sv (cliente) abierta el 2026-12-19. Senda en `doc/senda_sie_sv.md`. Decisiones y tablero de la Fase 0 en
 `doc/metodologia/decisiones_sv_fase0.md` y `doc/checklist_sv_fase0.md`; los de la Fase 1, en
-`doc/metodologia/decisiones_sv_fase1.md` y `doc/checklist_sv_fase1.md`. Las Fases 0 a 7 de `SIE-el-salvador` son historia heredada (`doc/historico/`, con sus
+`doc/metodologia/decisiones_sv_fase1.md` y `doc/checklist_sv_fase1.md`; los de la Fase 2, en
+`doc/metodologia/decisiones_sv_fase2.md` y `doc/checklist_sv_fase2.md`. Las Fases 0 a 7 de `SIE-el-salvador` son historia heredada (`doc/historico/`, con sus
 cierres en `doc/historico/cierres_SIE-el-salvador.md`). Ver `doc/adr/README.md` para el estado de cada ADR y ADR-011
 para cuáles de los heredados siguen vigentes.
 
