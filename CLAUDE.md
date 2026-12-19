@@ -53,6 +53,12 @@ para cuáles de los heredados siguen vigentes.
 
    **Fin de la delegación de la Fase 1 (2026-12-12).** Terminó con el cierre de la Fase 1 de SIE-sv (`doc/adr/README.md`).
    Desde ahí la regla 4 rige sin excepciones.
+
+   **Delegación de la Fase 2 de SIE-sv (Harold, 2026-12-19).** Harold delega al agente los detalles de ejecución del
+   bloque A (apertura) de `doc/checklist_sv_fase2.md`. Los demás bloques entran en la delegación solo cuando Harold
+   haya visto redactadas sus fichas SV2 y se registren aquí, con sus códigos. Las lecturas del criterio de cierre de la
+   Fase 2 nunca se delegan. Antes de que Harold decida las fichas SV2 no se escribe código del cliente. Cada detalle
+   delegado se rotula «delegado al agente; se puede reabrir». La delegación termina con el cierre de la Fase 2.
 5. **El stack es R, cerrado (ADR-009).** No introduzcas Python u otro lenguaje salvo que exista un ADR posterior que lo autorice explícitamente.
 6. **Todo script de descarga (la captura de `R/`, antes `src/adquisicion/`) debe fallar de forma visible, no silenciosa**, ante cambios de estructura de la fuente — conforme al principio de inmutabilidad de L0.
 7. **La validación falla, no advierte** (§3.5 de la senda metodológica heredada, `doc/historico/senda_metodologica.md`). Un catálogo que no cumple su esquema detiene el pipeline.
