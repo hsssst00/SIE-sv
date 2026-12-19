@@ -14,7 +14,7 @@ Fase 3 y más allá, al ritmo real de publicación de cada fuente.
   2026-09-09 `verificar_l0.R` no aborta ante un `CAMBIO`: lo reporta y `make raw` sale 0. Solo un
   `ERROR` hace fallar `make raw`.
 - Capturar una entrada pendiente es un acto deliberado vía `descargar_*()` de
-  `src/adquisicion/`, al ritmo de publicación de la fuente (trimestral para el PIB, mensual
+  `R/` (antes `src/adquisicion/`), al ritmo de publicación de la fuente (trimestral para el PIB, mensual
   para la mayoría del BCR y los índices de precios de commodities del FMI, etc.). **Nunca en
   bucle** (regla 9 de `CLAUDE.md`).
 - Que una entrada quede pendiente un tiempo no bloquea ninguna fase. Lo que bloquearía sería
@@ -130,9 +130,9 @@ Días 1 a 3 de cada mes. Una sola pasada: no se repite dentro de la ventana (reg
 1. `make raw`. Es local: usa navegador headless y sale a la red. El paso offline va primero y debe
    pasar. El resultado trae los `CAMBIO` con un bloque copiable para la tabla de arriba, y
    `MANUAL_PENDIENTE` para UT (ver la ventana trimestral).
-2. Por cada `CAMBIO`, capturar con su `descargar_*()` de `src/adquisicion/`, pasando
+2. Por cada `CAMBIO`, capturar con su `descargar_*()` de `R/` (antes `src/adquisicion/`), pasando
    `fecha_publicacion` como `AAAA-MM-01` del mes de publicación conocido de la fuente (convención de
-   `src/adquisicion/bcr.R`; ante duda manda `doc/calendario_divulgacion_bcr.csv`). Si el
+   `R/bcr.R`; ante duda manda `doc/calendario_divulgacion_bcr.csv`). Si el
    `vintage_id` resultante ya existe, `registrar_descarga()` se detiene: no se fuerza, se avisa.
 3. Para las cuatro publicaciones de la tabla de arriba, hacer además la comprobación de vintages
    intermedios (sección anterior).

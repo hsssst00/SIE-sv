@@ -201,3 +201,13 @@ la regla 4 rige sin excepciones.
 **Tag: `v0.2.0-fase1`** (nombre elegido por Harold, 2026-12-12), sobre el commit que contiene este registro, cuando su CI
 quede en verde. En el mismo commit, `CITATION.cff` pasa a la versión 0.2.0 con fecha 2026-12-12, y `DESCRIPTION` a
 `Version: 0.2.0`. La revisión independiente en `doc/auditorias/` queda a cargo de Harold.
+
+## Revisión independiente de la Fase 1 de SIE-sv (2026-12-19)
+
+La auditoría independiente del cierre (`doc/auditorias/auditoria_independiente_fase1_SIE-sv.md`, commit auditado
+`3df1502`) encontró M1–M4, sin críticos ni importantes. Reprodujo en Windows, en otra máquina, los 17/17 CSV de la
+referencia con el `Makefile` real. El tag `v0.2.0-fase1` se creó el 2026-12-12 sobre `3df1502`, después del run
+49039187675 en verde (M1). Decisiones de Harold (2026-12-19; `decisiones_sv_fase1.md`): la dependencia de
+`planear_d3()` y `capturar_d3()` hacia `scripts/` queda abierta para la Fase 2 (M2), y se suma a «Lo que queda
+abierto» del cierre; `doc/adquisicion.md` queda bajo CC BY 4.0 (M3); tag `v0.2.1-fase1` al final de la remediación.
+Resolución por hallazgo: ver la nota de remediación al final del propio informe.

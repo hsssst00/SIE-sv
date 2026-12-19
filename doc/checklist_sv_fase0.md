@@ -20,12 +20,13 @@ B1 (código de modelos, PR #2) y B2 (escenarios y fuentes externas, PR #3).
   `FRED_API_KEY` de `.Renviron.example`. **Las filas se borran del registro** por decisión de Harold (2026-11-22; nota en
   ADR-011): 18 de L0 y 08_vintages, 22 publicaciones, 11 series, 11 series maestras, 9 transformaciones y 4 instituciones.
   `httr2` y `tempdisagg` salen de `DESCRIPTION`.
-- [ ] Limpiar en `conjunto_lib.R` la lógica de la etapa de escenario (`publicaciones_de_escenario()` y
+- [x] Limpiar en `conjunto_lib.R` la lógica de la etapa de escenario (`publicaciones_de_escenario()` y
   `etapa_escenario_activa()`). Sin series de rol `escenario` ya no se activa nunca; se hace en la Fase 1, al mover el
-  código a `siesv`.
-- [ ] Fase 1: `Package:` de `DESCRIPTION` (`SIEElSalvador`), `SIE-el-salvador.Rproj` y la cabecera de `make audit`
+  código a `siesv`. Nota (2026-12-19): hecho en la Fase 1 (`6d23086`).
+- [x] Fase 1: `Package:` de `DESCRIPTION` (`SIEElSalvador`), `SIE-el-salvador.Rproj` y la cabecera de `make audit`
   («FACTSHEET SIE El Salvador») conservan el nombre de `SIE-el-salvador` hasta que exista `siesv` (SV0-01). Nota de la
-  revisión independiente de la Fase 0 de SIE-sv del 2026-12-08, M5.
+  revisión independiente de la Fase 0 de SIE-sv del 2026-12-08, M5. Nota (2026-12-19): hecho en la Fase 1
+  (`6d23086`): `Package: siesv`, `siesv.Rproj` y «FACTSHEET SIE-sv (siesv)».
 - [x] B1. Salen de `Makefile` los objetivos de exploración, evaluación, proyección y fases 5 y 6. El mecanismo
   `CONJUNTO=`/`SALIDA=` de `make master` **se queda**: construye L1–L3 desde un conjunto de *vintages* declarado y sirve
   al servicio de datos (SV0-03). Detalle delegado al agente; se puede reabrir.

@@ -402,3 +402,9 @@ existen; siguen en `SIE-el-salvador`.
 UT salió del catálogo de SIE-sv (enmienda del 2026-12-11 en ADR-012). La enmienda del 2026-09-16 sobre sus condiciones
 queda como historia en SIE-sv y sigue rigiendo en `SIE-el-salvador`. En SIE-sv quedan BCR y ONEC; ninguna cambia de
 estado.
+
+## Nota de SIE-sv (2026-12-19) — código en `R/`
+
+Desde la Fase 1 de SIE-sv (`7a3ced6`, fichas SV1-01 y SV1-02), el código que este ADR cita bajo `src/` está en `R/` del
+paquete `siesv`, con el mismo nombre de archivo. Las notas anteriores se conservan sin editar (auditoría independiente
+de la Fase 1 de SIE-sv, hallazgo M3).

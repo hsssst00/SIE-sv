@@ -46,6 +46,8 @@ paquetes <- c(
   # (auditoria independiente de la Fase 0 de SIE-sv, M5): sus unicos usuarios eran motor_backtesting.R,
   # correr_fase6.R, tablas_informe_fase6.R y test-catalogo-modelos.R. Sigue en renv.lock como dependencia de
   # htmlwidgets y usethis.
+  # (2026-12-19, auditoria independiente de la Fase 1 de SIE-sv, M4: usethis salio del lock el 2026-12-11 con
+  # polite; yaml sigue como dependencia de htmlwidgets, knitr, pointblank y rmarkdown.)
 )
 
 install.packages(paquetes)

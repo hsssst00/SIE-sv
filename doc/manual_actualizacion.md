@@ -341,6 +341,9 @@ Todas están en `R/bcr.R` y reciben un solo argumento, `fecha_publicacion` (`"AA
 Calculado el 2026-11-22 desde `catalogos/03_series.csv`, `catalogos/05_series_master.csv` y el código de
 `src/transformacion/`.
 
+> **Nota (2026-12-19, auditoría independiente de la Fase 1 de SIE-sv, M3).** Desde la Fase 1, ese código está en `R/`
+> del paquete `siesv`. El cálculo de abajo es del 2026-11-22: UT salió de SIE-sv el 2026-12-11 (enmienda de ADR-012).
+
 **Alimentan la L3 de la v1 (12):** `BCR.BALANZA_COMERCIAL`, `BCR.INDICES_PRECIOS_COMERCIO_EXTERIOR`, `BCR.IPP`, `BCR.ITCER`, `BCR.IVAE.VIGENTE`, `BCR.PIB_T.INDICES_VOLUMEN_ENCADENADOS_NSA`, `BCR.PIB_T.INDICES_VOLUMEN_ENCADENADOS_SA`, `BCR.PIB_T.NOMINAL`, `BCR.PIB_T.SERIE_RETROPOLADA_1990_2005`, `BCR.REMESAS_FAMILIARES_MENSUAL`, `ONEC.IPC.BASE_2009`, `UT.DEMANDA_TOTAL_MENSUAL`.
 
 **Se registran sin L3 todavía (8), candidatas para después de la v1 (SV0-02):** `BCR.BALANZA_PAGOS_TRIMESTRAL`, `BCR.GOBIERNO_CENTRAL_CONSOLIDADO`, `BCR.IPI.VIGENTE`, `BCR.ISI`, `BCR.PANORAMA_BANCO_CENTRAL`, `BCR.PANORAMA_SOCIEDADES_DEPOSITO`, `BCR.RESERVAS_INTERNACIONALES_NETAS`, `BCR.SPNF_VIGENTE`.

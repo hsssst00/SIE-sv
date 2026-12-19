@@ -1,8 +1,13 @@
 La documentación de este proyecto (todo lo contenido en doc/, README.md y
-archivos .md fuera de src/) está disponible bajo la licencia
+los demás archivos .md) está disponible bajo la licencia
 Creative Commons Attribution 4.0 International (CC BY 4.0).
 
 Para ver una copia de esta licencia, visite:
 https://creativecommons.org/licenses/by/4.0/
 
 Copyright (c) 2026 Harold Montano
+
+Nota (2026-12-19, decisión de Harold; auditoría independiente de la Fase 1 de
+SIE-sv, M3): hasta la Fase 1 este texto excluía los .md de src/. src/ ya no
+existe; su único .md, src/adquisicion/README.md, pasó a doc/adquisicion.md y
+queda bajo CC BY 4.0, como el resto de doc/.
