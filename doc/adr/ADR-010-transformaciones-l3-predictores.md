@@ -264,3 +264,9 @@ ADR-011.
 `UT.DEMANDA_ELEC` salió de SIE-sv con UT (enmienda del 2026-12-11 en ADR-012), junto con su transformación T011. La
 matriz de predictores de SIE-sv queda con siete familias: `IVAE`, `REMESAS` nominal y real, `IPP`, `EXPORT_FOB`, `ITCER`
 e `IPM`. Las menciones de UT en las notas anteriores se conservan sin editar.
+
+## Nota de SIE-sv (2026-12-19) — código en `R/`
+
+Desde la Fase 1 de SIE-sv (`7a3ced6`, fichas SV1-01 y SV1-02), el código que este ADR cita bajo `src/` está en `R/` del
+paquete `siesv`, con el mismo nombre de archivo. Las notas anteriores se conservan sin editar (auditoría independiente
+de la Fase 1 de SIE-sv, hallazgo M3).

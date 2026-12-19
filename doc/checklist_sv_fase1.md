@@ -75,7 +75,8 @@ detiene en `validar_conjunto()`; un conjunto derivado sin UT (11 *vintages* de 1
 - [x] `make master` con `CONJUNTO=`/`SALIDA=` sobre ese conjunto: los 17 CSV tienen el mismo «sha256 sin CR» que la
   evidencia de la Fase 0. Evidencia nueva en `doc/`: `doc/evidencia_referencia_sv_fase1.md` (17/17, 2026-12-11).
 - [ ] Después de fijar la referencia: importar el PR #117 de `SIE-el-salvador` si ya se fusionó (punto 4 de «Apertura»).
-  Al 2026-12-11 sigue abierto.
+  Al 2026-12-11 sigue abierto. Nota (2026-12-19): sigue abierto; la importación pasa a la Fase 2 (pendiente 6 de la
+  auditoría independiente de la Fase 1).
 
 ## D. Traslado del código a `siesv` (SV0-01)
 - [x] Fichas SV1-xx sobre la forma del paquete: nombre en `DESCRIPTION` y en el `.Rproj`, estructura de `R/`, cómo
@@ -139,6 +140,9 @@ que las fichas no cubren. Se pregunta.
 ## E. Cierre
 - [x] Registro de cierre en el índice de ADR, con su fecha, y `CITATION.cff` con la versión y la fecha del cierre
   («Cierre de Fase 1 de SIE-sv (2026-12-12)»; `CITATION.cff` y `DESCRIPTION` en 0.2.0).
-- [ ] Revisión independiente depositada en `doc/auditorias/`.
-- [ ] Tag de cierre, con el nombre que elija Harold, sobre un commit con el CI en verde. Harold eligió `v0.2.0-fase1`
-  (2026-12-12); se crea sobre el commit que contiene el registro de cierre, cuando su CI quede en verde.
+- [x] Revisión independiente depositada en `doc/auditorias/`. Nota (2026-12-19): `auditoria_independiente_fase1_SIE-sv.md`,
+  commit auditado `3df1502`, M1–M4 sin críticos ni importantes, con su nota de remediación al final.
+- [x] Tag de cierre, con el nombre que elija Harold, sobre un commit con el CI en verde. Harold eligió `v0.2.0-fase1`
+  (2026-12-12); se crea sobre el commit que contiene el registro de cierre, cuando su CI quede en verde. Nota
+  (2026-12-19, auditoría independiente de la Fase 1, M1): el tag se creó el 2026-12-12 17:19:58 -0600 sobre `3df1502`,
+  después del run 49039187675 (#70) en verde.

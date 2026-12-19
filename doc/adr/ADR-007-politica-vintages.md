@@ -594,3 +594,9 @@ usaba. Por decisión de Harold del 2026-12-11 salen con ella: `agregar_vintage_p
 `src/adquisicion/manual_pendiente.R` y su parte de `scripts/verificar_l0.R`, y la rama «CSV por año» de
 `src/validacion/verificar_fuente_celda.R`. Desde ahora cada publicación de SIE-sv tiene un solo vintage vigente, y un
 conjunto declarado lleva uno por publicación. Esas notas se conservan sin editar y siguen rigiendo en `SIE-el-salvador`.
+
+## Nota de SIE-sv (2026-12-19) — código en `R/`
+
+Desde la Fase 1 de SIE-sv (`7a3ced6`, fichas SV1-01 y SV1-02), el código que este ADR cita bajo `src/` está en `R/` del
+paquete `siesv`, con el mismo nombre de archivo. Las notas anteriores se conservan sin editar (auditoría independiente
+de la Fase 1 de SIE-sv, hallazgo M3).

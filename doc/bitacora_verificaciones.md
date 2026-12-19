@@ -1,6 +1,7 @@
 # Bitácora de verificaciones — `verificar_fuente_celda.R`
 
-Registro de corridas del verificador de trazabilidad (`src/validacion/verificar_fuente_celda.R`)
+Registro de corridas del verificador de trazabilidad (`R/verificar_fuente_celda.R`; hasta la Fase 1 de SIE-sv,
+`src/validacion/verificar_fuente_celda.R`)
 contra `catalogos/03_series.csv` y los `.xlsx` de `data/L0_raw/`. Solo puede ejecutarse en la
 máquina de Harold (los `.xlsx` están en `.gitignore`, ver ADR-008); una corrida en cualquier otro
 entorno reporta todas las filas como `NO_VERIFICABLE`, no como `FAIL`.

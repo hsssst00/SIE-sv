@@ -4,7 +4,7 @@
 # Dos llamadas, sin preguntas interactivas: funcionan en la consola, con Ctrl+Enter, en un chunk o con
 # Rscript. Desde la raiz del repo:
 #
-#     source("R/captura_d3.R")
+#     pkgload::load_all()                            # SIE-sv, Fase 1: el archivo es parte del paquete siesv
 #     planear_d3()                                   # una pasada de raw-rapido y la tabla de candidatas
 #     capturar_d3("BCR.GOBIERNO_CENTRAL_CONSOLIDADO") # solo la publicacion que nombras
 #
@@ -13,6 +13,11 @@
 # captura una sola publicacion que cumpla, corre verificar_l0_fisico.R en un proceso aparte (el script
 # termina con quit()) e imprime la nota para doc/backlog_captura_vintages.md. Un fallo de captura no se
 # reintenta: la publicacion queda para la ventana.
+#
+# Dependencia de scripts/ (2026-12-19, auditoria independiente de la Fase 1 de SIE-sv, M2): planear_d3() hace
+# source() de scripts/verificar_l0_rapido.R y capturar_d3() corre scripts/verificar_l0_fisico.R, con rutas
+# relativas a la raiz del repo. Un paquete instalado no las encuentra. Queda abierta para la Fase 2, con lo
+# que el cliente necesite de scripts/ (SV1-02; decision de Harold del 2026-12-19).
 
 
 # Plan del dia. Solo planear_d3() lo reemplaza. (SIE-sv, Fase 1: en el paquete este archivo no se vuelve a

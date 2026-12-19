@@ -91,3 +91,16 @@ con nota en ADR-005.
    bloquearlo: el criterio de la Fase 1 no depende de ella.
 3. **`codetools`.** Entra en `Suggests`, en `bootstrap_renv.R` y en `renv.lock`, con una guarda en `tests/` que comprueba
    que toda variable libre de las funciones del paquete se resuelve (es lo que habría detectado `TRIM_ROMANO`).
+
+## Revisión independiente de la Fase 1 (Harold, 2026-12-19, en el chat)
+
+La auditoría independiente del cierre (`doc/auditorias/auditoria_independiente_fase1_SIE-sv.md`, commit auditado
+`3df1502`) encontró M1–M4, sin críticos ni importantes. Harold decidió:
+
+1. **M2, dependencia de `R/` hacia `scripts/`.** `planear_d3()` y `capturar_d3()` siguen ejecutando
+   `scripts/verificar_l0_rapido.R` y `scripts/verificar_l0_fisico.R`. Queda declarada como abierta para la Fase 2, con lo
+   que el cliente necesite de `scripts/` (SV1-02). La guarda de `tests/test-paquete.R` no cambia.
+2. **M3, licencia de `doc/adquisicion.md`.** CC BY 4.0, como el resto de `doc/`. `LICENSE-docs` deja de excluir los
+   `.md` de `src/`, que ya no existe.
+3. **Remediación.** El agente abre el PR, lo fusiona con el CI en verde y crea el tag **`v0.2.1-fase1`** sobre ese merge.
+   No sustituye a `v0.2.0-fase1`; `CITATION.cff` sigue en 0.2.0, como `v0.1.1-fase0` dejó la 0.1.0.

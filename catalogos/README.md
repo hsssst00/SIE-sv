@@ -116,6 +116,10 @@ vale para las dos notas que le siguen (F6-18 y F6-10): las dos son históricas, 
 transformaciones T012, T013 y T014: salieron con FRED, FMI, BM y CBO. El vocabulario se conserva en `datapackage.json`, y la
 nota siguiente es histórica.
 
+**Nota de SIE-sv (2026-12-19, auditoría independiente de la Fase 1 de SIE-sv, M3).** `publicaciones_de_escenario()` y
+`etapa_escenario_activa()` salieron de `conjunto_lib.R` en la Fase 1 (`6d23086`). El código de `src/` está en `R/` del
+paquete `siesv`. Las notas de F6-18 y F6-10 de abajo son históricas.
+
 **Nota (2026-10-19, Fase 6, F6-18).** `rol` admite además `escenario` (y `intermediate`, ya en el
 esquema): variables exógenas de la proyección condicional, fuera de la matriz de predictores de Fase 5.
 Son la historia trimestral del PIB y del IPC de EE. UU. y del petróleo en USD, y las series
